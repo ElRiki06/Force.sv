@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/site-header";
 import "./globals.css";
+import "@/components/layout/navigation.css";
 
 const display = localFont({
   src: [
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${display.variable} ${body.variable} antialiased`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>

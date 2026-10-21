@@ -1,6 +1,6 @@
 # FORCÉ — Alma en movimiento
 
-Primera etapa del frontend: Hero de Inicio, sobre el proyecto Next.js existente. Referencias obligatorias en el directorio padre: `design.md`, `architecture.md` y `AGENTS.md`.
+Frontend de FORCÉ: Hero editorial y Etapa 2, «La joya flotante». Referencias obligatorias en el directorio padre: `design.md`, `architecture.md` y `AGENTS.md`.
 
 ## Desarrollo y verificación
 
@@ -33,12 +33,18 @@ npm run test:e2e
 - `app/page.tsx`: composición de la ruta de Inicio.
 - `features/home/components/home-hero.tsx`: coreografía Motion y profundidad mediante motion values; un efecto de montaje inicia la mejora progresiva sobre HTML visible.
 - `features/home/components/organic-stroke.tsx`: trazos SVG propios para móvil y escritorio.
-- `components/layout/site-header.tsx`: cabecera inicial sencilla con el logo auténtico. La futura navegación flotante completa queda para su propia etapa.
+- `components/layout/site-header.tsx`: navbar global con tres piezas persistentes, layout animations y springs de Motion. Se compacta después de 80 px y vuelve al estado inicial por debajo de 32 px para evitar oscilaciones. Conserva el espacio original del encabezado y el Hero.
+- `components/layout/navigation.css`: geometría, superficies, safe areas y paneles responsive.
+- `components/ui/animated-panel.tsx`: base visual compartida sobre `dialog.showModal()`, foco contenido en ambos sentidos, Escape, cierre exterior y retorno de foco. AnimatePresence conserva la salida; los controles de salida quedan inertes.
+- `features/search/components/search-panel.tsx`: formulario con estados inicial, carga, error y catálogo en preparación; cancela consultas obsoletas. El adaptador reemplazable vive en `services/catalog/catalog-service.ts`.
+- `stores/cart-store.ts`: modelo de lectura Zustand tipado, compartido por contador y drawer vacío. Las mutaciones, variantes y persistencia se incorporarán con la etapa funcional del carrito.
 - `components/ui/editorial-link.tsx`: CTA semántico con foco, feedback táctil y transición de superficie.
 - `app/globals.css`: tokens y composición editorial responsive.
 - `lib/editorial-image-loader.ts`: selección de WebP previamente generados, sin optimización en un servidor.
 
-`/catalogo` es un destino provisional con un mensaje explícito. No implementa todavía productos, filtros, carrito ni pedidos. El Hero no consume datos comerciales y no necesita un repositorio artificial en esta etapa.
+`/catalogo`, las tres categorías prerenderizadas y `/preguntas-frecuentes` son destinos provisionales explícitos. La navegación funciona; todavía no hay productos, políticas comerciales, filtros ni pedidos. Búsqueda y carrito tienen su interfaz preparada, sin simular datos comerciales. Los nombres y slugs de categorías se centralizan en `data/categories.ts`.
+
+Las pruebas de `e2e/navigation.spec.ts` cubren transformación y reversión, menú, búsqueda, carrito vacío, enlaces, foco, Tab y Mayús+Tab, Escape, cierre exterior, aperturas rápidas, scroll del fondo, consola, Axe y capturas en 390 y 1440 px. También comprueban desbordamientos en 360, 430, 768 y 1280 px. La contención modal compensa el ancho de la scrollbar y restaura los estilos al cerrar; no modifica el scroll de navegación fuera de los paneles.
 
 Se deshabilitó la precarga automática de enlaces: Next 16.4.2 solicita un segmento de catálogo con una ruta distinta del archivo emitido en la exportación. Las pruebas contra `out/` verifican navegación sin ese 404. También se retiraron `cacheComponents` y `partialPrefetching` del scaffold por su incompatibilidad con la exportación estática.
 
@@ -53,6 +59,10 @@ El medallón del encabezado conserva una proporción 1:1, de 80 px en móvil y 9
 Bodoni Moda y Source Serif 4 se sirven localmente con `next/font/local`. Sus licencias OFL están en `public/fonts/`.
 
 ## Alcance de la validación
+
+Etapa 2: lint, TypeScript estricto y build estático completados; 9 pruebas Playwright aprobadas, incluidas las regresiones del Hero y auditorías Axe de los tres paneles. Se inspeccionaron las capturas del estado flotante, menú, búsqueda y carrito en 390 y 1440 px. jscpd no encontró clones exactos con el umbral de 12 líneas/80 tokens en componentes, features, hooks, stores y servicios.
+
+Diagnóstico puntual CDP en Chrome local, **modo desarrollo**: scroll, apertura de búsqueda, escritura y cierre acumularon 9 layouts, 54 recálculos de estilos y unos 136 ms de trabajo del hilo principal; heap JS observado de unos 14 MB. Esta muestra no equivale a Lighthouse, Core Web Vitals de producción ni medición en un teléfono físico. Chrome DevTools MCP no estuvo disponible. Se conserva el aviso previo del loader de la imagen Ibizas en desarrollo; no produjo errores de consola ni fallos del build.
 
 Se verificó Chrome de escritorio con viewports responsive y emulación de movimiento reducido; esto no acredita pruebas en un teléfono físico ni en Safari. Chrome DevTools MCP no estuvo disponible; se usaron Playwright CLI, Playwright Test, Axe y una consulta al protocolo DevTools desde Playwright. No se ejecutó Lighthouse ni se atribuyen puntuaciones de rendimiento.
 
