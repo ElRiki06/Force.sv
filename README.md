@@ -1,6 +1,6 @@
 # FORCÉ — Alma en movimiento
 
-Frontend de FORCÉ: Hero editorial y Etapa 2, «La joya flotante». Referencias obligatorias en el directorio padre: `design.md`, `architecture.md` y `AGENTS.md`.
+Frontend de FORCÉ: Hero editorial, Etapa 2 «La joya flotante» y Etapa 3 «Explora tu estilo». Referencias obligatorias en el directorio padre: `design.md`, `architecture.md` y `AGENTS.md`.
 
 ## Desarrollo y verificación
 
@@ -50,7 +50,17 @@ Se deshabilitó la precarga automática de enlaces: Next 16.4.2 solicita un segm
 
 ## Recursos
 
-Las fotografías derivan exclusivamente de `../public/assets/ProductIMG/Estilo Alice 1.jpg` e `Ibizas 1.jpg`. Los originales permanecen intactos. Los WebP conservan su proporción; Alice tiene variantes de 640, 960 y 1440 px e Ibizas de 320 y 640 px. El logo WebP procede de `../public/assets/logo sin fondo.png`, recortando únicamente el margen transparente. El icono usa ese mismo recurso sobre taupe.
+### Etapa 3: Explora tu estilo
+
+La sección se compone inmediatamente después del Hero en `app/page.tsx`. `features/home/components/explore-style.tsx` obtiene las historias desde el adaptador local `services/editorial/style-service.ts`, que combina los nombres y slugs centralizados de categorías con el contenido editorial de `data/style-stories.ts`. La geometría vive en `explore-style.css`; el componente `style-story.tsx` comparte estructura y movimiento mediante tres variantes explícitas: light, architecture y refined.
+
+Las imágenes de `public/assets/categories/` son derivados WebP de 480, 800 y 1200 px, calidad 84, sin ampliación ni cambios generativos. Proceden de los originales de `../public/assets/ProductIMG/`: `flats estilo Amelí 4.jpg`, `Plataformas estilo Blossom 1.jpg`, `Plataformas Macarena 2.jpg` y `Estilo Alice.jpg`. Esta última es una fotografía distinta de la empleada en el Hero. Los originales permanecen intactos. El loader selecciona variantes locales compatibles con exportación estática; todas las imágenes de esta sección usan carga diferida.
+
+Motion coordina una revelación por escena, con profundidad acotada a ±10 px mediante motion values y sin estado React por frame. Los enlaces están disponibles desde el HTML inicial. El movimiento reducido conserva la composición estática y desactiva profundidad y escalados. El foco de teclado destaca la acción Explorar y la sitúa a la vista, fuera de la navbar flotante.
+
+`e2e/explore-style.spec.ts` comprueba imágenes, destinos de las tres categorías, foco visible, consola, Axe, desbordamientos, capturas a 390 y 1440 px, tamaños intermedios, profundidad acotada y HTML sin JavaScript. Las capturas `artifacts/explore-*` incluyen vistas de scroll y escenas completas. La suite conjunta inicial pasó 12 pruebas; tras el refinamiento del foco pasaron los cuatro casos de la sección, también contra la exportación estática de producción. Lint, TypeScript estricto y build estático completados. jscpd no encontró clones exactos en el área revisada (12 líneas/80 tokens). La comprobación se hizo con Chrome responsive, sin acreditar Safari ni un teléfono físico.
+
+Las fotografías del Hero derivan exclusivamente de `../public/assets/ProductIMG/Estilo Alice 1.jpg` e `Ibizas 1.jpg`. Los originales permanecen intactos. Los WebP conservan su proporción; Alice tiene variantes de 640, 960 y 1440 px e Ibizas de 320 y 640 px. El logo WebP procede de `../public/assets/logo sin fondo.png`, recortando únicamente el margen transparente. El icono usa ese mismo recurso sobre taupe.
 
 El Hero utiliza ahora `public/assets/editorial/alice-clean-{640,960,1440}.webp`. Se retiró el monograma FF con la herramienta integrada ImageGen, solicitando: «Eliminar únicamente la marca circular FF/Forcé entre los zapatos y restaurar la pared crema, conservando composición, calzado, piel, tejidos, luz y colores». Del resultado se compuso exclusivamente un parche de pared de 144 × 144 px, en x=563, y=1132 sobre el original de 1440 × 1800, con borde suavizado. Antes de comprimir los WebP, la comparación del maestro PNG confirmó cero píxeles modificados fuera de esa región. Se conservan tanto los originales como los WebP anteriores.
 
@@ -67,3 +77,4 @@ Diagnóstico puntual CDP en Chrome local, **modo desarrollo**: scroll, apertura 
 Se verificó Chrome de escritorio con viewports responsive y emulación de movimiento reducido; esto no acredita pruebas en un teléfono físico ni en Safari. Chrome DevTools MCP no estuvo disponible; se usaron Playwright CLI, Playwright Test, Axe y una consulta al protocolo DevTools desde Playwright. No se ejecutó Lighthouse ni se atribuyen puntuaciones de rendimiento.
 
 `npm audit --omit=dev` no reportó vulnerabilidades de producción. La auditoría completa reportó cinco avisos altos en la cadena de ESLint heredada (`braces` → `micromatch` → `fast-glob` → plugin/config de Next). No se aplicó el downgrade mayor propuesto por `npm audit fix --force`.
+

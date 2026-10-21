@@ -7,6 +7,12 @@ export default function editorialImageLoader({
   src,
   width,
 }: ImageLoaderProps): string {
+  if (src.startsWith("/assets/categories/")) {
+    return src.replace(
+      /-1200\.webp$/,
+      `-${width <= 480 ? 480 : width <= 800 ? 800 : 1200}.webp`,
+    );
+  }
   if (src.startsWith("/assets/editorial/alice-")) {
     const name = src.startsWith("/assets/editorial/alice-clean-")
       ? "alice-clean"
