@@ -1,0 +1,226 @@
+.favorites-section {
+  padding: clamp(64px, 8vw, 128px) 24px 80px;
+  max-width: 1600px;
+  margin-inline: auto;
+  scroll-margin-top: 108px;
+}
+.favorites-intro {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.favorites-intro h2 {
+  max-width: 10ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 8vw, 7.5rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.favorites-intro p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.favorites-intro .favorites-demo {
+  color: var(--force-text-muted);
+  font-size: 13px;
+  margin-top: 16px;
+}
+.favorites-composition {
+  position: relative;
+  isolation: isolate;
+}
+.favorites-featured {
+  min-width: 0;
+}
+.favorites-handnote {
+  margin: 24px 0 40px;
+  font-size: 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+.favorites-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-inline: -24px;
+  padding: 12px 24px 20px;
+  scroll-padding-inline: 24px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--force-sand) transparent;
+  position: relative;
+}
+.favorite-slide {
+  flex: 0 0 80%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.favorite-slide .portrait-frame {
+  aspect-ratio: 0.86;
+}
+.favorites-thread {
+  display: none;
+}
+.favorites-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.favorites-carousel-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--force-border);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+  color: var(--force-text);
+}
+.favorites-carousel-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.favorites-progress-track {
+  flex: 1;
+  height: 2px;
+  background: var(--force-border);
+  overflow: hidden;
+}
+.favorites-progress-track span {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  background: var(--force-taupe-deep);
+  transition: transform 300ms var(--ease-editorial);
+}
+.favorites-progress {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .favorites-carousel-controls button:not(:disabled):hover {
+    background: var(--force-cream);
+  }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .favorites-section {
+    padding-inline: 8vw;
+  }
+  .favorites-featured {
+    width: 76%;
+  }
+  .favorites-rail {
+    margin-inline: -8vw;
+    padding-inline: 8vw;
+    scroll-padding-inline: 8vw;
+  }
+  .favorite-slide {
+    flex-basis: 52%;
+  }
+}
+@media (min-width: 1000px) {
+  .favorites-section {
+    padding-inline: var(--space-gutter);
+    padding-bottom: 128px;
+  }
+  .favorites-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 64px;
+    margin-bottom: 80px;
+  }
+  .favorites-intro h2 {
+    max-width: 9ch;
+  }
+  .favorites-intro > div {
+    margin: 0 2% 12px 0;
+    max-width: 28ch;
+  }
+  .favorites-composition {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    gap: 7%;
+  }
+  .favorites-featured {
+    padding-top: 72px;
+  }
+  .favorites-handnote {
+    margin-top: 40px;
+    font-size: 26px;
+  }
+  .favorites-rail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 28px;
+    align-content: start;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+  .favorite-slide {
+    width: 100%;
+  }
+  .favorite-slide-0 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .favorite-slide-1 {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: -48px;
+  }
+  .favorite-slide-2 {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 120px;
+  }
+  .favorite-slide-0 .portrait-frame {
+    aspect-ratio: 0.75;
+  }
+  .favorite-slide-1 .portrait-frame {
+    aspect-ratio: 0.85;
+  }
+  .favorite-slide-2 .portrait-frame {
+    aspect-ratio: 0.8;
+  }
+  .favorites-carousel-controls {
+    display: none;
+  }
+  .favorites-thread {
+    position: absolute;
+    z-index: -1;
+    left: 15%;
+    top: 12%;
+    width: 85%;
+    height: 85%;
+    display: block;
+    pointer-events: none;
+  }
+  .favorites-thread path {
+    stroke: var(--force-taupe);
+    stroke-width: 0.8;
+    opacity: 0.5;
+    vector-effect: non-scaling-stroke;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .favorites-progress-track span {
+    transition: none;
+  }
+  .product-portrait {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

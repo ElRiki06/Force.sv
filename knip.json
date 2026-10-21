@@ -1,0 +1,6 @@
+{
+  "entry": [
+    "lib/editorial-image-loader.ts",
+    "tests/**/*.test.ts"
+  ]
+}

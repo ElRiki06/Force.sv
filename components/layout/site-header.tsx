@@ -17,10 +17,12 @@ import { CartPanel } from "@/features/cart/components/cart-panel";
 import { NavIcon } from "@/components/ui/nav-icon";
 import { useCartStore, selectCartQuantity } from "@/stores/cart-store";
 import { jewelSpring } from "@/components/motion/navigation-motion";
+import { useCartHydration } from "@/hooks/use-cart-hydration";
 
 type Panel = "menu" | "search" | "cart" | null;
 
 export function SiteHeader() {
+  useCartHydration();
   const [panel, setPanel] = useState<Panel>(null);
   const [floating, setFloating] = useState(false);
   const quantity = useCartStore(selectCartQuantity);
@@ -98,7 +100,7 @@ export function SiteHeader() {
               <span className="nav-actions-divider" aria-hidden="true" />
               <button
                 className="icon-button cart-trigger"
-                aria-label={`Carrito, ${quantity} productos`}
+                aria-label={`Carrito, ${quantity} ${quantity === 1 ? "producto" : "productos"}`}
                 aria-expanded={panel === "cart"}
                 aria-controls="force-cart"
                 aria-haspopup="dialog"

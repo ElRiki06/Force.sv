@@ -11,7 +11,7 @@ interface AnimatedPanelProps {
   open: boolean;
   onClose: () => void;
   title: string;
-  placement: "menu" | "search" | "cart";
+  placement: "menu" | "search" | "cart" | "quick-add";
   children: ReactNode;
 }
 
@@ -49,9 +49,38 @@ export function AnimatedPanel({
       className={`force-dialog dialog-${placement}`}
       onKeyDown={(event) => {
         if (event.key !== "Tab" || !open) return;
-        const controls = event.currentTarget.querySelectorAll<HTMLElement>(
-          'a[href], button:not(:disabled), input:not(:disabled), [tabindex="0"]',
+        const candidates = Array.from(
+          event.currentTarget.querySelectorAll<HTMLElement>(
+            'a[href], button, input, select, textarea, [tabindex="0"]',
+          ),
+        ).filter(
+          (element) =>
+            element.tabIndex >= 0 &&
+            !element.matches(":disabled") &&
+            !element.closest("[inert]") &&
+            element.getClientRects().length > 0,
         );
+        // A radio group contributes one native Tab stop: the checked option,
+        // or its first enabled option before a choice has been made.
+        const controls = candidates.filter((element) => {
+          if (
+            !(element instanceof HTMLInputElement) ||
+            element.type !== "radio" ||
+            !element.name
+          )
+            return true;
+          const group = candidates.filter(
+            (candidate): candidate is HTMLInputElement =>
+              candidate instanceof HTMLInputElement &&
+              candidate.type === "radio" &&
+              candidate.name === element.name &&
+              candidate.form === element.form,
+          );
+          return (
+            element ===
+            (group.find((candidate) => candidate.checked) ?? group[0])
+          );
+        });
         const first = controls[0];
         const last = controls[controls.length - 1];
         const active = document.activeElement;
@@ -97,7 +126,11 @@ export function AnimatedPanel({
                 <button
                   type="button"
                   className="icon-button panel-close"
-                  aria-label={`Cerrar ${placement === "menu" ? "menú" : placement === "search" ? "búsqueda" : "carrito"}`}
+                  aria-label={
+                    placement === "quick-add"
+                      ? "Cerrar selección rápida"
+                      : `Cerrar ${placement === "menu" ? "menú" : placement === "search" ? "búsqueda" : "carrito"}`
+                  }
                   onClick={onClose}
                 >
                   <NavIcon name="close" />

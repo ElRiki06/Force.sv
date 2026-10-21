@@ -7,7 +7,10 @@ export default function editorialImageLoader({
   src,
   width,
 }: ImageLoaderProps): string {
-  if (src.startsWith("/assets/categories/")) {
+  if (
+    src.startsWith("/assets/categories/") ||
+    src.startsWith("/assets/products/")
+  ) {
     return src.replace(
       /-1200\.webp$/,
       `-${width <= 480 ? 480 : width <= 800 ? 800 : 1200}.webp`,

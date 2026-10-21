@@ -101,10 +101,7 @@ export function StyleStory({ story }: { story: StyleStoryData }) {
           }}
         >
           <div className="style-photo-main">
-            <motion.div
-              className="style-photo-depth"
-              style={{ y: reduced ? 0 : y }}
-            >
+            <motion.div className="style-photo-depth" style={{ y }}>
               <div className="style-photo-reveal">
                 <StoryPhoto photo={story.photo} className="style-main-image" />
               </div>

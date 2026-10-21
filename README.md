@@ -1,6 +1,6 @@
 # FORCÉ — Alma en movimiento
 
-Frontend de FORCÉ: Hero editorial, Etapa 2 «La joya flotante» y Etapa 3 «Explora tu estilo». Referencias obligatorias en el directorio padre: `design.md`, `architecture.md` y `AGENTS.md`.
+Frontend de FORCÉ: Hero editorial, «La joya flotante», «Explora tu estilo» y Etapa 4 «Nuestros favoritos». Referencias obligatorias en el directorio padre: `design.md`, `architecture.md` y `AGENTS.md`.
 
 ## Desarrollo y verificación
 
@@ -9,6 +9,7 @@ npm install
 npm run dev
 npm run lint
 npm run typecheck
+npm run test:unit
 npm run build
 npm run test:e2e
 ```
@@ -37,18 +38,30 @@ npm run test:e2e
 - `components/layout/navigation.css`: geometría, superficies, safe areas y paneles responsive.
 - `components/ui/animated-panel.tsx`: base visual compartida sobre `dialog.showModal()`, foco contenido en ambos sentidos, Escape, cierre exterior y retorno de foco. AnimatePresence conserva la salida; los controles de salida quedan inertes.
 - `features/search/components/search-panel.tsx`: formulario con estados inicial, carga, error y catálogo en preparación; cancela consultas obsoletas. El adaptador reemplazable vive en `services/catalog/catalog-service.ts`.
-- `stores/cart-store.ts`: modelo de lectura Zustand tipado, compartido por contador y drawer vacío. Las mutaciones, variantes y persistencia se incorporarán con la etapa funcional del carrito.
+- `stores/cart-store.ts`: carrito Zustand con variantes validadas, agrupación de cantidades, eliminación y persistencia versionada. La hidratación empieza después del montaje; solo se guardan IDs y cantidades.
 - `components/ui/editorial-link.tsx`: CTA semántico con foco, feedback táctil y transición de superficie.
 - `app/globals.css`: tokens y composición editorial responsive.
 - `lib/editorial-image-loader.ts`: selección de WebP previamente generados, sin optimización en un servidor.
 
-`/catalogo`, las tres categorías prerenderizadas y `/preguntas-frecuentes` son destinos provisionales explícitos. La navegación funciona; todavía no hay productos, políticas comerciales, filtros ni pedidos. Búsqueda y carrito tienen su interfaz preparada, sin simular datos comerciales. Los nombres y slugs de categorías se centralizan en `data/categories.ts`.
+`/catalogo`, las tres categorías prerenderizadas y `/preguntas-frecuentes` continúan como destinos provisionales. Existen cuatro fichas demostrativas `/producto/[slug]` y un carrito local funcional; todavía no hay filtros, políticas comerciales ni pedidos reales. La búsqueda conserva su adaptador pendiente del catálogo completo. Los nombres y slugs de categorías se centralizan en `data/categories.ts`.
 
 Las pruebas de `e2e/navigation.spec.ts` cubren transformación y reversión, menú, búsqueda, carrito vacío, enlaces, foco, Tab y Mayús+Tab, Escape, cierre exterior, aperturas rápidas, scroll del fondo, consola, Axe y capturas en 390 y 1440 px. También comprueban desbordamientos en 360, 430, 768 y 1280 px. La contención modal compensa el ancho de la scrollbar y restaura los estilos al cerrar; no modifica el scroll de navegación fuera de los paneles.
 
 Se deshabilitó la precarga automática de enlaces: Next 16.4.2 solicita un segmento de catálogo con una ruta distinta del archivo emitido en la exportación. Las pruebas contra `out/` verifican navegación sin ese 404. También se retiraron `cacheComponents` y `partialPrefetching` del scaffold por su incompatibilidad con la exportación estática.
 
 ## Recursos
+
+### Etapa 4: FORCÉ Product Portraits
+
+`favorites-section.tsx` obtiene cuatro productos mediante `ProductRepository`; `favorites-gallery.tsx` compone el retrato protagonista y tres retratos secundarios, con geometría propia en escritorio y carrusel nativo scroll-snap en móvil. El indicador escucha eventos nativos de scroll-snap donde están disponibles y usa scroll pasivo como alternativa; ResizeObserver mantiene la posición coherente al cambiar de ancho. Existen controles de avance y teclado, sin reemplazar el desplazamiento táctil del navegador. Las tarjetas `ProductPortrait` admiten variantes visuales `featured` y `standard`; sus estilos, fotografías y selección rápida viven en `features/product/components/` para reutilizarlos en el catálogo.
+
+Martina ($32), Macarena ($48), Amelí ($29) y Selene ($42) usan nombres y fotografías reales. **Precios, descripciones y disponibilidad son DEMO**, inventados con autorización del responsable del proyecto. Los colores corresponden a fotografías suministradas. La guía de tallas fue proporcionada por el usuario: 5 = 23.5 cm; 6 = 24 cm; 7 = 25 cm; 8 = 25.5 cm; 9 = 26 cm; 10 = 27 cm. La combinación Martina/Negro/8 se marca sin disponibilidad de demostración para comprobar la selección de combinaciones válidas; no representa existencias reales.
+
+Los 30 WebP en `public/assets/products/` derivan de diez originales de `../public/assets/ProductIMG/`: Martina (dorado, café y negro), dos tomas de Macarena, tres de Amelí y dos de Selene. Se generaron a 480, 800 y 1200 px, calidad 84 y sin ampliación. Los originales permanecen intactos. Las fotografías cambian mediante crossfade Motion, zoom contenido y un control explícito para las vistas alternativas; no hay rotación automática.
+
+La selección rápida usa la base accesible `AnimatedPanel`, incluyendo foco por grupos de radios, Escape, cierre exterior y devolución del foco. Las longitudes en centímetros se asocian a cada talla como descripción accesible. El drawer anuncia cantidades y devuelve el foco a su título al eliminar una línea. El carrito valida IDs, disponibilidad de demostración y cantidades enteras entre 1 y 99; agrupa la misma variante y recalcula precios desde el repositorio. No persiste precios ni datos personales. No hay checkout, cobros o transmisión de pedidos.
+
+`tests/cart.test.ts` cubre agrupación, variantes inválidas, cantidades corruptas, límites, subtotal y guía de tallas. `e2e/favorites.spec.ts` cubre selección rápida, foco, tallas no seleccionables, contador, cantidades, persistencia, eliminación, fichas, carrusel táctil/teclado, movimiento reducido, Axe y capturas a 390 y 1440 px. Knip declara como entradas el loader referenciado por cadena en Next y los tests; no se eliminan archivos realmente utilizados por herramientas.
 
 ### Etapa 3: Explora tu estilo
 
@@ -77,4 +90,5 @@ Diagnóstico puntual CDP en Chrome local, **modo desarrollo**: scroll, apertura 
 Se verificó Chrome de escritorio con viewports responsive y emulación de movimiento reducido; esto no acredita pruebas en un teléfono físico ni en Safari. Chrome DevTools MCP no estuvo disponible; se usaron Playwright CLI, Playwright Test, Axe y una consulta al protocolo DevTools desde Playwright. No se ejecutó Lighthouse ni se atribuyen puntuaciones de rendimiento.
 
 `npm audit --omit=dev` no reportó vulnerabilidades de producción. La auditoría completa reportó cinco avisos altos en la cadena de ESLint heredada (`braces` → `micromatch` → `fast-glob` → plugin/config de Next). No se aplicó el downgrade mayor propuesto por `npm audit fix --force`.
+
 

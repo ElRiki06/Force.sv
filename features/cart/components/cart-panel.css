@@ -1,0 +1,124 @@
+.cart-populated {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.cart-lines {
+  padding: 0;
+  margin: 28px 0;
+  list-style: none;
+}
+.cart-line {
+  display: flex;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--force-border);
+}
+.cart-line-photo {
+  position: relative;
+  width: 76px;
+  height: 104px;
+  flex-shrink: 0;
+  background: var(--force-cream);
+}
+.cart-line-photo img {
+  object-fit: cover;
+}
+.cart-line-information {
+  min-width: 0;
+  flex: 1;
+}
+.cart-line-information > a {
+  font-family: var(--font-display);
+  font-size: 24px;
+  text-decoration: none;
+  letter-spacing: -0.035em;
+}
+.cart-line-information > p {
+  margin: 5px 0;
+  color: var(--force-text-muted);
+  font-size: 13px;
+}
+.cart-demo-price {
+  font-size: 10px;
+}
+.cart-line-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.cart-quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--force-border);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.cart-quantity-control button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  color: var(--force-text);
+  background: transparent;
+  font-size: 20px;
+}
+.cart-quantity-control button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cart-quantity-control span {
+  min-width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.cart-remove {
+  min-height: 44px;
+  border: 0;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--force-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+}
+.cart-summary {
+  margin-top: auto;
+  padding-bottom: 28px;
+}
+.cart-summary > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+.cart-summary strong {
+  font-weight: 400;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.cart-continue {
+  display: block;
+  min-height: 48px;
+  padding-block: 12px;
+  text-align: center;
+  border: 1px solid var(--force-border);
+  border-radius: 28px;
+  text-decoration: none;
+}
+.cart-quantity-control button:focus-visible {
+  outline-offset: -5px;
+}
+@media (hover: hover) {
+  .cart-quantity-control button:not(:disabled):hover,
+  .cart-continue:hover {
+    background: var(--force-cream);
+  }
+  .cart-line-information > a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
