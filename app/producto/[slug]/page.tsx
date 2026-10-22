@@ -5,7 +5,7 @@ import { ProductDetail } from "@/features/product/components/product-detail";
 
 export function generateStaticParams() {
   return productRepository
-    .getFeaturedProducts()
+    .getProducts()
     .map((product) => ({ slug: product.slug }));
 }
 export async function generateMetadata({

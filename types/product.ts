@@ -1,6 +1,7 @@
 import type { CategorySlug } from "./style-story";
 
 export interface ProductPhoto {
+  sourceFile?: string;
   src: string;
   alt: string;
 }
@@ -17,6 +18,13 @@ export interface ProductVariant {
   available: boolean;
 }
 export interface Product {
+  attributes?: {
+    source: "demo";
+    occasion: readonly string[];
+    height: readonly string[];
+    detail: readonly string[];
+    finish: readonly string[];
+  };
   id: string;
   slug: string;
   name: string;

@@ -38,7 +38,7 @@ export function ProductVisual({
       </AnimatePresence>
       {loaded !== photo.src ? (
         <span className="portrait-loading" aria-hidden="true">
-          Cargando fotografía…
+          <svg width="28" height="8" viewBox="0 0 28 8" fill="currentColor"><circle cx="4" cy="4" r="2"/><circle cx="14" cy="4" r="2"/><circle cx="24" cy="4" r="2"/></svg>
         </span>
       ) : null}
     </div>

@@ -1,0 +1,130 @@
+.editorial-footer {
+  position: relative;
+  overflow: clip;
+  background: var(--force-taupe-deep);
+  color: white;
+  padding: 64px var(--space-gutter) calc(32px + env(safe-area-inset-bottom));
+}
+.editorial-footer a:focus-visible {
+  outline-color: white;
+}
+.editorial-footer a {
+  transition: opacity 200ms;
+  text-underline-offset: 6px;
+}
+.editorial-footer a:hover {
+  opacity: 0.75;
+}
+.footer-opening,
+.footer-body,
+.footer-bottom {
+  max-width: 1280px;
+  margin: auto;
+}
+.footer-opening {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid #ffffff55;
+}
+.footer-opening p {
+  font: italic 30px/1.3 var(--font-display);
+  margin: 0;
+}
+.footer-opening a {
+  padding-block: 12px;
+  text-decoration: underline;
+}
+.footer-body {
+  display: grid;
+  gap: 48px;
+  padding: 48px 0 64px;
+}
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: start;
+  width: min(100%, 350px);
+}
+.footer-brand img {
+  width: 100%;
+  height: auto;
+}
+.footer-brand span {
+  font: italic 30px var(--font-display);
+  margin-top: 16px;
+}
+.footer-body nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer-body nav a {
+  padding: 10px 0;
+}
+.footer-note p {
+  font-size: 21px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+.footer-note a {
+  display: inline-block;
+  padding-block: 12px;
+  text-decoration: underline;
+}
+.footer-thread {
+  width: 120%;
+  max-height: 100px;
+  margin: 0 -10% 32px;
+  opacity: 0.6;
+}
+.footer-bottom {
+  border-top: 1px solid #ffffff55;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 14px;
+}
+.footer-bottom a {
+  padding-block: 8px;
+}
+@media (min-width: 900px) {
+  .footer-opening {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: end;
+  }
+  .footer-opening p {
+    font-size: 44px;
+  }
+  .footer-body {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 10%;
+    align-items: center;
+    padding-block: 64px;
+  }
+  .footer-brand {
+    width: 400px;
+    max-width: 100%;
+  }
+  .footer-body nav {
+    padding-top: 48px;
+  }
+  .footer-note {
+    align-self: end;
+    padding-bottom: 32px;
+  }
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-footer a {
+    transition: none;
+  }
+}

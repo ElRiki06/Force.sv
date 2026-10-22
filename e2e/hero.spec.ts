@@ -13,7 +13,7 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Alma en movimiento",
     );
-    const cta = page.getByRole("link", {
+    const cta = page.locator(".home-hero").getByRole("link", {
       name: "Explorar colección",
       exact: true,
     });
@@ -91,7 +91,7 @@ for (const width of [390, 1440]) {
     await cta.press("Enter");
     await expect(page).toHaveURL(/\/catalogo\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "La colección, muy pronto.",
+      "La colección",
     );
     expect(errors).toEqual([]);
   });
@@ -128,7 +128,9 @@ test("Movimiento reducido, profundidad desactivada y contenido sin JavaScript", 
     staticPage.getByRole("heading", { name: "Alma en movimiento" }),
   ).toBeVisible();
   await expect(
-    staticPage.getByRole("link", { name: "Explorar colección", exact: true }),
+    staticPage
+      .locator(".home-hero")
+      .getByRole("link", { name: "Explorar colección", exact: true }),
   ).toBeVisible();
   expect(
     await staticPage
@@ -151,6 +153,7 @@ test("Profundidad al scroll, regreso y tamaños intermedios", async ({
     .poll(() => photo.evaluate((el) => getComputedStyle(el).transform))
     .not.toBe(before);
   await page
+    .locator(".home-hero")
     .getByRole("link", { name: "Explorar colección", exact: true })
     .click();
   await page.getByRole("link", { name: "Volver al inicio" }).click();

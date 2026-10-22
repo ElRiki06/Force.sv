@@ -11,7 +11,7 @@ interface AnimatedPanelProps {
   open: boolean;
   onClose: () => void;
   title: string;
-  placement: "menu" | "search" | "cart" | "quick-add";
+  placement: "menu" | "search" | "cart" | "quick-add" | "filters";
   children: ReactNode;
 }
 
@@ -39,7 +39,9 @@ export function AnimatedPanel({
     ? {}
     : placement === "cart"
       ? { x: "100%" }
-      : { y: -16, scale: 0.98 };
+      : placement === "filters"
+        ? { y: "100%" }
+        : { y: -16, scale: 0.98 };
 
   return (
     <dialog
@@ -51,7 +53,7 @@ export function AnimatedPanel({
         if (event.key !== "Tab" || !open) return;
         const candidates = Array.from(
           event.currentTarget.querySelectorAll<HTMLElement>(
-            'a[href], button, input, select, textarea, [tabindex="0"]',
+            'a[href], button, input, select, textarea, summary, [tabindex="0"]',
           ),
         ).filter(
           (element) =>
@@ -127,9 +129,11 @@ export function AnimatedPanel({
                   type="button"
                   className="icon-button panel-close"
                   aria-label={
-                    placement === "quick-add"
-                      ? "Cerrar selección rápida"
-                      : `Cerrar ${placement === "menu" ? "menú" : placement === "search" ? "búsqueda" : "carrito"}`
+                    placement === "filters"
+                      ? "Cerrar filtros"
+                      : placement === "quick-add"
+                        ? "Cerrar selección rápida"
+                        : `Cerrar ${placement === "menu" ? "menú" : placement === "search" ? "búsqueda" : "carrito"}`
                   }
                   onClick={onClose}
                 >

@@ -502,3 +502,5 @@ a[aria-current="page"] .menu-link-dot {
     transition: none;
   }
 }
+
+.search-catalog-results{display:grid;gap:8px;margin-bottom:24px}.search-catalog-results a{display:block;padding:14px 0;border-bottom:1px solid var(--force-border);text-underline-offset:5px}.search-catalog-results a:hover{text-decoration:underline}

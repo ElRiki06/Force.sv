@@ -92,3 +92,29 @@ Se verificó Chrome de escritorio con viewports responsive y emulación de movim
 `npm audit --omit=dev` no reportó vulnerabilidades de producción. La auditoría completa reportó cinco avisos altos en la cadena de ESLint heredada (`braces` → `micromatch` → `fast-glob` → plugin/config de Next). No se aplicó el downgrade mayor propuesto por `npm audit fix --force`.
 
 
+
+### Etapa 6 — Cierre editorial
+
+- `NextSteps`: tres momentos editoriales con trazo SVG vinculado al scroll y enlaces a estilos, favoritos y FAQ. La solicitud real sigue pendiente; se comunica el carácter demostrativo.
+- `SiteFooter`: cierre global taupe con recurso original, navegación centralizada e Instagram oficial.
+- `/preguntas-frecuentes`: contenido en `data/faq.ts`, acordeones Radix con Motion, teclado, guía de tallas centralizada y condiciones desconocidas marcadas como pendientes de confirmación.
+- Pruebas específicas: `e2e/editorial-close.spec.ts` (390/1440, enlaces, teclado, guía, Axe y movimiento reducido). Capturas en `artifacts/steps-*`, `footer-*` y `faq-*`.
+
+### Etapa 7 — La colección
+
+Catálogo general y categorías en `/catalogo` y `/catalogo/[categoria]`, con composición editorial, Product Portraits reutilizados y selección rápida conectada al carrito existente.
+
+- La URL conserva filtros y orden: colores fotografiados, precio en USD, ocasión, altura, detalles y acabado. Se combinan alternativas dentro de cada grupo y coincidencias entre grupos. Las etiquetas editoriales son demostrativas; no certifican materiales ni medidas del fabricante.
+- El adaptador `productRepository.getProducts()` alimenta catálogo y búsqueda. La búsqueda normaliza acentos y consulta nombres, categorías, colores y etiquetas.
+- El catálogo incluye los diez modelos de ProductIMG, incluida Alice en Tacones. Los cuatro favoritos del Inicio se conservan. No se ofrece orden por novedades porque no hay fechas verificadas.
+- `catalog-domain.ts` contiene las reglas puras; `use-catalog-query.ts` sincroniza URL/controles; los componentes presentan filtros, panel móvil y galería. No se añadieron dependencias.
+- Pruebas: `tests/catalog.test.ts` y `e2e/catalog.spec.ts`; capturas `artifacts/catalog-*`.
+
+
+### Inventario completo de ProductIMG
+
+10 modelos y 27 fotografías originales: Martina, Macarena, Amelí, Selene, Alice, Halie, Ocean, Teresa, Ibizas y Blossom. Colores según fotografías; precios, descripciones, atributos editoriales y disponibilidad DEMO. Guía de tallas 5–10 proporcionada por el propietario.
+
+`data/product-photo-sources.json` registra la procedencia de cada imagen. `node artifacts/prepare-catalog-photos.mjs` genera las versiones WebP 480/800/1200 sin ampliar ni alterar las fotografías. Cada foto declara su archivo original en `sourceFile`.
+
+`getFeaturedProducts()` conserva los cuatro favoritos; `getProducts()` alimenta el catálogo, búsqueda y generación de las diez fichas. Pruebas de cobertura fotográfica y variantes en `tests/catalog-inventory.test.ts`; recorrido de fotos, fichas y compra de nuevos modelos en `e2e/catalog-inventory.spec.ts`.

@@ -18,12 +18,8 @@ export function ProductDetail({ product }: { product: Product }) {
   return (
     <>
       <div className="product-detail">
-        <Link
-          href="/#nuestros-favoritos"
-          prefetch={false}
-          className="product-back"
-        >
-          Volver a favoritos
+        <Link href="/catalogo" prefetch={false} className="product-back">
+          Volver a la colección
         </Link>
         <div className="product-detail-composition">
           <div className="product-detail-photo">

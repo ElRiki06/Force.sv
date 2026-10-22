@@ -11,12 +11,14 @@ export interface ProductPortraitProps {
   product: Product;
   variant: "featured" | "standard";
   onQuickAdd: (product: Product, colorId: string) => void;
+  imageSizes?: string;
 }
 
 export function ProductPortrait({
   product,
   variant,
   onQuickAdd,
+  imageSizes,
 }: ProductPortraitProps) {
   const [colorId, setColorId] = useState(product.colors[0].id);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -40,20 +42,27 @@ export function ProductPortrait({
           )
             setPhotoIndex(1);
         }}
-        onPointerLeave={() => setPhotoIndex(0)}
+        onPointerLeave={(event) => {
+          if (
+            event.pointerType !== "touch" &&
+            window.matchMedia("(hover: hover)").matches
+          )
+            setPhotoIndex(0);
+        }}
       >
         <Link
           className="portrait-image-link"
           href={`/producto/${product.slug}`}
           prefetch={false}
-          aria-label={`Ver ${product.name}`}
         >
+          <span className="sr-only">Ver {product.name}. </span>
           <ProductVisual
             photo={photo}
             sizes={
-              variant === "featured"
+              imageSizes ??
+              (variant === "featured"
                 ? "(min-width: 1000px) 43vw, 90vw"
-                : "(min-width: 1000px) 25vw, 76vw"
+                : "(min-width: 1000px) 25vw, 76vw")
             }
           />
         </Link>
@@ -61,7 +70,7 @@ export function ProductPortrait({
           <button
             className="portrait-photo-toggle"
             type="button"
-            aria-label={`Cambiar fotografía de ${product.name}`}
+            aria-label={`Cambiar fotografía de ${product.name}, ${photoIndex + 1} / ${color.photos.length}`}
             onClick={() =>
               setPhotoIndex((current) => (current + 1) % color.photos.length)
             }

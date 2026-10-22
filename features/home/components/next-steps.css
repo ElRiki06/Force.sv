@@ -1,0 +1,135 @@
+.next-steps {
+  position: relative;
+  isolation: isolate;
+  padding: 100px var(--space-gutter) 80px;
+  background: var(--force-cream);
+  scroll-margin-top: 110px;
+}
+.steps-intro {
+  max-width: 1280px;
+  margin: auto;
+}
+.steps-intro h2 {
+  font: 400 clamp(56px, 8vw, 112px)/1.04 var(--font-display);
+  letter-spacing: -0.055em;
+  margin: 20px 0 28px;
+}
+.steps-intro p {
+  max-width: 340px;
+}
+.steps-thread {
+  position: absolute;
+  inset: 32% 3% auto;
+  width: 94%;
+  height: 48%;
+  z-index: -1;
+  color: var(--force-taupe);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.steps-sequence {
+  list-style: none;
+  padding: 0;
+  margin: 64px auto;
+  max-width: 1280px;
+  display: grid;
+  gap: 48px;
+}
+.steps-sequence li {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  max-width: 440px;
+}
+.step-number {
+  font: 400 88px/1 var(--font-display);
+  color: var(--force-taupe-deep);
+}
+.steps-sequence h3 {
+  font: 400 27px/1.2 var(--font-display);
+  margin: 8px 0 16px;
+}
+.steps-sequence p {
+  margin: 0 0 12px;
+}
+.steps-sequence a,
+.steps-end > a:not(.steps-cta) {
+  text-underline-offset: 6px;
+  text-decoration: underline;
+  display: inline-block;
+  padding-block: 12px;
+}
+.steps-end {
+  max-width: 1280px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.steps-cta {
+  padding: 16px 28px;
+  border: 1px solid var(--force-taupe-deep);
+  border-radius: 99px;
+  transition:
+    background 200ms,
+    color 200ms;
+}
+.steps-cta:hover {
+  background: var(--force-taupe-deep);
+  color: white;
+}
+.steps-end p {
+  font-size: 14px;
+  max-width: 400px;
+}
+.steps-sequence li:nth-child(2) {
+  margin-left: 8%;
+}
+.steps-sequence li:nth-child(3) {
+  margin-left: 3%;
+}
+@media (min-width: 900px) {
+  .steps-intro {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 60px;
+  }
+  .steps-intro h2 {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .steps-sequence {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    min-height: 420px;
+    margin-top: 80px;
+  }
+  .steps-sequence li {
+    display: block;
+  }
+  .steps-sequence li:nth-child(2) {
+    margin: 100px 0 0;
+  }
+  .steps-sequence li:nth-child(3) {
+    margin: 200px 0 0;
+  }
+  .steps-end {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+  }
+  .steps-end p {
+    margin-left: auto;
+    max-width: 250px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steps-thread path {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .steps-cta {
+    transition: none;
+  }
+}

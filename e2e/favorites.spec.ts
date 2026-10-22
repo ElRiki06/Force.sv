@@ -132,7 +132,7 @@ for (const width of [390, 1440]) {
     await page.keyboard.press("Escape");
     await expect(cart).not.toBeVisible();
     await favorites
-      .getByRole("link", { name: "Ver Martina", exact: true })
+      .getByRole("link", { name: /^Ver Martina\./ })
       .click();
     await expect(page).toHaveURL(/\/producto\/martina\/?$/);
     await expect(

@@ -1,11 +1,9 @@
 import { categories } from "./categories";
 import { sizes } from "./sizes";
-import type { Product, ProductColor } from "@/types/product";
-
-const photo = (file: string, alt: string) => ({
-  src: `/assets/products/${file}-1200.webp`,
-  alt,
-});
+import { productAttributes } from "./product-attributes";
+import type { Product } from "@/types/product";
+// Names, colors and source files are taken from the supplied photographs.
+// Prices, descriptions, editorial attributes and availability are demonstration data.
 const seeds = [
   {
     id: "martina",
@@ -20,10 +18,11 @@ const seeds = [
         name: "Dorado",
         hex: "#bda276",
         photos: [
-          photo(
-            "martina-gold",
-            "Sandalia Martina dorada, sostenida frente a una prenda de tono tierra.",
-          ),
+          {
+            src: "/assets/products/martina-gold-1200.webp",
+            alt: "Sandalia Martina dorada con hebilla ovalada.",
+            sourceFile: "Estilo martina.jpg",
+          },
         ],
       },
       {
@@ -31,10 +30,16 @@ const seeds = [
         name: "Café",
         hex: "#965d35",
         photos: [
-          photo(
-            "martina-brown",
-            "Sandalias Martina color café con hebillas, sobre fondo claro.",
-          ),
+          {
+            src: "/assets/products/martina-brown-1200.webp",
+            alt: "Sandalias Martina café vistas de frente.",
+            sourceFile: "Estilo martina 1.jpg",
+          },
+          {
+            src: "/assets/products/martina-brown-detail-1200.webp",
+            alt: "Otra vista de las sandalias Martina café y sus hebillas.",
+            sourceFile: "Estilo martina 2.jpg",
+          },
         ],
       },
       {
@@ -42,10 +47,16 @@ const seeds = [
         name: "Negro",
         hex: "#35312e",
         photos: [
-          photo(
-            "martina-black",
-            "Sandalias Martina negras con hebillas ovaladas.",
-          ),
+          {
+            src: "/assets/products/martina-black-1200.webp",
+            alt: "Sandalias Martina negras con hebillas ovaladas.",
+            sourceFile: "Estilo martina 3.jpg",
+          },
+          {
+            src: "/assets/products/martina-black-detail-1200.webp",
+            alt: "Vista alternativa de las sandalias Martina negras.",
+            sourceFile: "Estilo martina 4.jpg",
+          },
         ],
       },
     ],
@@ -63,14 +74,21 @@ const seeds = [
         name: "Rosa",
         hex: "#c8a79c",
         photos: [
-          photo(
-            "macarena-main",
-            "Plataformas Macarena rosa con dos hebillas, en uso junto a una silla.",
-          ),
-          photo(
-            "macarena-detail",
-            "Otra vista de las plataformas Macarena rosa y su suela de textura tejida.",
-          ),
+          {
+            src: "/assets/products/macarena-main-1200.webp",
+            alt: "Plataformas Macarena rosa con dos hebillas, en uso junto a una silla.",
+            sourceFile: "Plataformas Macarena.jpg",
+          },
+          {
+            src: "/assets/products/macarena-detail-1200.webp",
+            alt: "Otra vista de las plataformas Macarena y su suela de textura tejida.",
+            sourceFile: "Plataformas Macarena 2.jpg",
+          },
+          {
+            src: "/assets/products/macarena-side-1200.webp",
+            alt: "Vista lateral de las plataformas Macarena con hebillas.",
+            sourceFile: "Plataformas Macarena 1.jpg",
+          },
         ],
       },
     ],
@@ -88,14 +106,21 @@ const seeds = [
         name: "Celeste",
         hex: "#a6c9d6",
         photos: [
-          photo(
-            "ameli-blue",
-            "Sandalias planas Amelí celestes de tiras entrelazadas.",
-          ),
-          photo(
-            "ameli-detail",
-            "Detalle frontal de las sandalias Amelí celestes.",
-          ),
+          {
+            src: "/assets/products/ameli-blue-1200.webp",
+            alt: "Sandalias planas Amelí celestes de tiras entrelazadas.",
+            sourceFile: "flats estilo Amelí 2.jpg",
+          },
+          {
+            src: "/assets/products/ameli-detail-1200.webp",
+            alt: "Detalle frontal de las sandalias Amelí celestes.",
+            sourceFile: "flats estilo Amelí 3.jpg",
+          },
+          {
+            src: "/assets/products/ameli-palette-1200.webp",
+            alt: "Comparación de los colores celeste y dorado de Amelí.",
+            sourceFile: "flats estilo Amelí.jpg",
+          },
         ],
       },
       {
@@ -103,10 +128,16 @@ const seeds = [
         name: "Dorado",
         hex: "#bda276",
         photos: [
-          photo(
-            "ameli-gold",
-            "Sandalias Amelí doradas en uso junto a una silla.",
-          ),
+          {
+            src: "/assets/products/ameli-gold-1200.webp",
+            alt: "Sandalias Amelí doradas en uso; un par celeste aparece al fondo.",
+            sourceFile: "flats estilo Amelí 1.jpg",
+          },
+          {
+            src: "/assets/products/ameli-gold-detail-1200.webp",
+            alt: "Detalle de las sandalias Amelí doradas en uso.",
+            sourceFile: "flats estilo Amelí 4.jpg",
+          },
         ],
       },
     ],
@@ -124,38 +155,210 @@ const seeds = [
         name: "Blanco",
         hex: "#f1ece4",
         photos: [
-          photo(
-            "selene-white",
-            "Sandalias Selene blancas con plataforma, en un patio soleado.",
-          ),
+          {
+            src: "/assets/products/selene-white-1200.webp",
+            alt: "Sandalias Selene blancas con plataforma en un patio soleado.",
+            sourceFile: "estilo selene 1.jpg",
+          },
         ],
       },
       {
         id: "brown",
         name: "Café",
-        hex: "#986548",
+        hex: "#965d35",
         photos: [
-          photo(
-            "selene-brown",
-            "Sandalias Selene color café con plataforma en un patio.",
-          ),
+          {
+            src: "/assets/products/selene-brown-1200.webp",
+            alt: "Sandalias Selene café con plataforma en un patio.",
+            sourceFile: "estilo selene 2.jpg",
+          },
+        ],
+      },
+      {
+        id: "gold",
+        name: "Dorado",
+        hex: "#bda276",
+        photos: [
+          {
+            src: "/assets/products/selene-gold-1200.webp",
+            alt: "Sandalias Selene doradas con plataforma junto a macetas.",
+            sourceFile: "estilo selene.jpg",
+          },
         ],
       },
     ],
   },
-] satisfies {
-  id: string;
-  name: string;
-  categorySlug: Product["categorySlug"];
-  priceCents: number;
-  description: string;
-  colors: ProductColor[];
-}[];
-
-// Prices, descriptions and variant availability are authored demonstration data.
-// Names and photographs come from the supplied FORCÉ assets; size guide is supplied.
+  {
+    id: "alice",
+    name: "Alice",
+    categorySlug: "tacones",
+    priceCents: 5200,
+    description:
+      "Un paso con presencia. Alice combina tiras luminosas y un tacón ancho para dar carácter a los planes que quieres recordar.",
+    colors: [
+      {
+        id: "beige",
+        name: "Beige",
+        hex: "#d7c29c",
+        photos: [
+          {
+            src: "/assets/products/alice-main-1200.webp",
+            alt: "Tacones Alice beige con tiras y plataforma de textura trenzada.",
+            sourceFile: "Estilo Alice.jpg",
+          },
+          {
+            src: "/assets/products/alice-detail-1200.webp",
+            alt: "Vista lateral del tacón ancho y las tiras de Alice beige.",
+            sourceFile: "Estilo Alice 1.jpg",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "halie",
+    name: "Halie",
+    categorySlug: "sandalias-planas",
+    priceCents: 3800,
+    description:
+      "Tiras que abrazan y un destello que acompaña. Halie lleva la delicadeza de los días especiales a una silueta ligera.",
+    colors: [
+      {
+        id: "gold",
+        name: "Dorado",
+        hex: "#bda276",
+        photos: [
+          {
+            src: "/assets/products/halie-main-1200.webp",
+            alt: "Sandalias planas Halie de tiras metálicas que rodean el tobillo.",
+            sourceFile: "Estilo Halie.jpg",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ocean",
+    name: "Ocean",
+    categorySlug: "plataformas-y-cunas",
+    priceCents: 4600,
+    description:
+      "Con el horizonte como inspiración, Ocean reúne tiras sencillas y una cuña con textura para caminar entre planes luminosos.",
+    colors: [
+      {
+        id: "brown",
+        name: "Café",
+        hex: "#965d35",
+        photos: [
+          {
+            src: "/assets/products/ocean-main-1200.webp",
+            alt: "Cuñas Ocean café con pulsera en el tobillo, fotografiadas junto al agua.",
+            sourceFile: "estilo ocean.jpg",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "teresa",
+    name: "Teresa",
+    categorySlug: "plataformas-y-cunas",
+    priceCents: 5400,
+    description:
+      "Altura con un brillo delicado. Teresa dibuja líneas cruzadas sobre una cuña protagonista, pensada para una entrada con personalidad.",
+    colors: [
+      {
+        id: "silver",
+        name: "Plateado",
+        hex: "#bab9b4",
+        photos: [
+          {
+            src: "/assets/products/teresa-main-1200.webp",
+            alt: "Cuñas Teresa de tiras plateadas y reflejos tornasolados, en uso sobre escalones.",
+            sourceFile: "Estilo Teresa.jpg",
+          },
+          {
+            src: "/assets/products/teresa-detail-1200.webp",
+            alt: "Otra vista de las cuñas Teresa y sus tiras cruzadas.",
+            sourceFile: "Estilo teresa 1.jpg",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ibizas",
+    name: "Ibizas",
+    categorySlug: "plataformas-y-cunas",
+    priceCents: 4900,
+    description:
+      "Hebillas con carácter y una plataforma que marca el ritmo. Ibizas encuentra su lugar entre escapadas, tardes abiertas y nuevas historias.",
+    colors: [
+      {
+        id: "gold",
+        name: "Dorado",
+        hex: "#bda276",
+        photos: [
+          {
+            src: "/assets/products/ibizas-main-1200.webp",
+            alt: "Plataformas Ibizas doradas con dos hebillas junto a un bolso tejido.",
+            sourceFile: "Ibizas.jpg",
+          },
+          {
+            src: "/assets/products/ibizas-gold-detail-1200.webp",
+            alt: "Detalle de las hebillas y las tiras doradas de Ibizas.",
+            sourceFile: "Ibizas 1.jpg",
+          },
+        ],
+      },
+      {
+        id: "silver",
+        name: "Plateado",
+        hex: "#bab9b4",
+        photos: [
+          {
+            src: "/assets/products/ibizas-silver-1200.webp",
+            alt: "Plataformas Ibizas plateadas en uso con pantalón de mezclilla.",
+            sourceFile: "Ibizas 2.jpg",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "blossom",
+    name: "Blossom",
+    categorySlug: "plataformas-y-cunas",
+    priceCents: 4500,
+    description:
+      "Un destello suave, una forma de florecer. Blossom equilibra tiras cruzadas y una plataforma con textura para acompañar tus propios caminos.",
+    colors: [
+      {
+        id: "gold",
+        name: "Dorado",
+        hex: "#bda276",
+        photos: [
+          {
+            src: "/assets/products/blossom-main-1200.webp",
+            alt: "Plataformas Blossom doradas con tiras cruzadas y pulsera al tobillo.",
+            sourceFile: "Plataformas estilo Blossom.jpg",
+          },
+          {
+            src: "/assets/products/blossom-outfit-1200.webp",
+            alt: "Vista de conjunto de las plataformas Blossom con un vestido estampado.",
+            sourceFile: "Plataformas estilo Blossom 1.jpg",
+          },
+        ],
+      },
+    ],
+  },
+] satisfies Omit<
+  Product,
+  "slug" | "currency" | "commercialStatus" | "categoryName" | "variants"
+>[];
 export const products: readonly Product[] = seeds.map((seed) => ({
   ...seed,
+  attributes: productAttributes[seed.id],
   slug: seed.id,
   currency: "USD",
   commercialStatus: "demo",

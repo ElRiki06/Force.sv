@@ -74,9 +74,7 @@ for (const width of [390, 1440]) {
         await dialog
           .getByRole("button", { name: "Buscar en la colección" })
           .click();
-        await expect(dialog.getByRole("status")).toContainText(
-          "El catálogo aún está en preparación",
-        );
+        await expect(dialog.getByRole("status")).toContainText("0 resultados");
       }
       if (trigger.startsWith("Carrito"))
         await expect(
@@ -91,12 +89,13 @@ for (const width of [390, 1440]) {
     }
     await menu.click();
     await page
+      .getByRole("navigation", { name: "Explora la boutique" })
       .getByRole("link", { name: "Sandalias planas", exact: true })
       .click();
     await expect(page).toHaveURL(/\/catalogo\/sandalias-planas\/?$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Sandalias planas",
-    );
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Sandalias planas" }),
+    ).toHaveText("Sandalias planas");
     await expect(page.getByRole("dialog")).not.toBeVisible();
     expect(
       await page.evaluate(

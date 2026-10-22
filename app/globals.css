@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+.collection-page
+  .portrait-frame:has(> .portrait-photo-toggle)
+  .portrait-loading {
+  display: none;
+}
+
 :root {
   color-scheme: light;
   --force-taupe: #817168;
