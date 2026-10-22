@@ -1,0 +1,18 @@
+.cart-flight[popover] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cart-flight::backdrop { pointer-events: none; background: transparent; }
+.cart-flight-canvas { display: block; overflow: visible; }
+.cart-flight-plane { filter: drop-shadow(0 2px 3px #66534a20); }
+.cart-bag-receiver { display: inline-flex; transform-origin: 50% 65%; }

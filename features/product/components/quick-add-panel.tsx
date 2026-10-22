@@ -8,6 +8,7 @@ import { useCartStore } from "@/stores/cart-store";
 import { getSizeGuide } from "@/services/catalog/product-repository";
 import { formatMoney } from "@/lib/money";
 import type { Product } from "@/types/product";
+import { launchCartFlight } from "@/features/cart/cart-flight-event";
 import "./product-commerce.css";
 
 export function QuickAddPanel({
@@ -62,7 +63,10 @@ function VariantSelection({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!variant) return;
-    setStatus(addItem(product.id, variant.id) ? "added" : "error");
+    const added = addItem(product.id, variant.id);
+    setStatus(added ? "added" : "error");
+    const source = (event.nativeEvent as SubmitEvent).submitter ?? event.currentTarget.querySelector('button[type="submit"]');
+    if (added && source instanceof HTMLElement) launchCartFlight(source);
   }
   return (
     <form className="quick-selection" onSubmit={submit}>

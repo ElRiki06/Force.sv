@@ -28,7 +28,7 @@ export default async function ProductPage({
   if (!product) notFound();
   return (
     <main id="contenido">
-      <ProductDetail product={product} />
+      <ProductDetail key={product.id} product={product} related={productRepository.getProducts().filter(item => item.id !== product.id).sort((a, b) => Number(b.categorySlug === product.categorySlug) - Number(a.categorySlug === product.categorySlug)).slice(0, 3)} />
     </main>
   );
 }

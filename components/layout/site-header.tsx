@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { CartFlight } from "@/features/cart/components/cart-flight";
 import {
   LayoutGroup,
   MotionConfig,
@@ -26,6 +27,7 @@ export function SiteHeader() {
   const [panel, setPanel] = useState<Panel>(null);
   const [floating, setFloating] = useState(false);
   const quantity = useCartStore(selectCartQuantity);
+  const bag = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const { scrollY } = useScroll();
   // Hysteresis avoids oscillation. Only state changes reach React, and the
@@ -106,7 +108,7 @@ export function SiteHeader() {
                 aria-haspopup="dialog"
                 onClick={() => setPanel("cart")}
               >
-                <NavIcon name="bag" />
+                <span ref={bag} className="cart-bag-receiver"><NavIcon name="bag" /></span>
                 <span className="cart-quantity" aria-hidden="true">
                   {quantity}
                 </span>
@@ -118,6 +120,7 @@ export function SiteHeader() {
       <NavigationPanel open={panel === "menu"} onClose={close} />
       <SearchPanel open={panel === "search"} onClose={close} />
       <CartPanel open={panel === "cart"} onClose={close} />
+      <CartFlight bag={bag} />
     </MotionConfig>
   );
 }
