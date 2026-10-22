@@ -1,3 +1,5 @@
+"use client";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { AnimatedPanel } from "@/components/ui/animated-panel";
 import { NavIcon } from "@/components/ui/nav-icon";
@@ -18,6 +20,7 @@ export function CartPanel({
   open: boolean;
   onClose: () => void;
 }) {
+  const reduced = useReducedMotion();
   const quantity = useCartStore(selectCartQuantity);
   const items = useCartStore((state) => state.items);
   const setQuantity = useCartStore((state) => state.setQuantity);
@@ -28,7 +31,7 @@ export function CartPanel({
       id="force-cart"
       open={open}
       onClose={onClose}
-      title="Tu carrito"
+      title="Mi selección"
       placement="cart"
     >
       <p className="cart-panel-count">
@@ -37,8 +40,8 @@ export function CartPanel({
       {lines.length > 0 ? (
         <div className="cart-populated">
           <ul className="cart-lines">
-            {lines.map((line) => (
-              <li key={line.variantId} className="cart-line">
+            <AnimatePresence initial={false}>{lines.map((line) => (
+              <motion.li layout={!reduced} initial={{ opacity: 1 }} exit={{ opacity: 0, height: reduced ? undefined : 0 }} transition={{ duration: reduced ? 0 : .2 }} key={line.variantId} className="cart-line">
                 <div className="cart-line-photo">
                   <Image
                     src={line.color.photos[0].src}
@@ -56,13 +59,13 @@ export function CartPanel({
                     {line.product.name}
                   </Link>
                   <p>
-                    {line.color.name} · Talla {line.variant.size}
+                    {line.product.categoryName} · {line.color.name} · Talla {line.variant.size}
                   </p>
                   <p>
                     {formatMoney(line.product.priceCents)}{" "}
                     <span className="cart-demo-price">DEMO</span>
                   </p>
-                  <div className="cart-line-actions">
+                  <p>Subtotal · {formatMoney(line.product.priceCents * line.quantity)}</p><div className="cart-line-actions">
                     <div className="cart-quantity-control">
                       <button
                         type="button"
@@ -108,8 +111,8 @@ export function CartPanel({
                     </button>
                   </div>
                 </div>
-              </li>
-            ))}
+              </motion.li>
+            ))}</AnimatePresence>
           </ul>
           <div className="cart-summary">
             <p>
@@ -117,12 +120,12 @@ export function CartPanel({
               <strong>{formatMoney(cartSubtotal(items))}</strong>
             </p>
             <Link
-              href="/#nuestros-favoritos"
+              href="/pedido"
               prefetch={false}
               className="cart-continue"
               onClick={onClose}
             >
-              Seguir explorando
+              Continuar con mi pedido
             </Link>
           </div>
         </div>
@@ -155,3 +158,4 @@ export function CartPanel({
     </AnimatedPanel>
   );
 }
+

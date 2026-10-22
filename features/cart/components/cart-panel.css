@@ -122,3 +122,4 @@
     text-underline-offset: 5px;
   }
 }
+.cart-summary{position:sticky;bottom:0;background:var(--force-bg);padding:16px 0 calc(16px + env(safe-area-inset-bottom));z-index:1}.cart-summary .cart-continue{background:var(--force-taupe-deep);color:white}.cart-summary .cart-continue:hover{background:var(--force-text)}
