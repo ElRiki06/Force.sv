@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { SiteHeader } from "@/components/layout/site-header";
 import "./globals.css";
-import { SiteFooter } from "@/components/layout/site-footer";
-import "@/components/layout/navigation.css";
 
 const display = localFont({
   src: [
@@ -51,9 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>
-        <SiteHeader />
         {children}
-        <SiteFooter />
       </body>
     </html>
   );

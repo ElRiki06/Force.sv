@@ -1,0 +1,396 @@
+.atelier-open-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+.atelier-dialog {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: min(940px, 100%);
+  max-width: 100%;
+  max-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--studio-ink);
+  background: var(--force-bg);
+  font-family: var(--font-body);
+}
+.atelier-dialog::backdrop {
+  background: #493d3766;
+}
+.atelier-workspace {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.atelier-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: max(22px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right)) 22px
+    max(24px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--studio-line);
+  flex-shrink: 0;
+}
+.atelier-topbar h2 {
+  font-size: 2rem;
+  line-height: 1.15;
+  margin-top: 8px;
+}
+.atelier-topbar .studio-eyebrow {
+  font-size: 0.65rem;
+}
+.atelier-close {
+  border: 1px solid var(--studio-line);
+  background: transparent;
+  border-radius: 50%;
+  min-width: 44px;
+  height: 44px;
+  font-size: 1.5rem !important;
+}
+.atelier-close:hover:not(:disabled) {
+  background: var(--force-cream);
+}
+.atelier-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px max(24px, env(safe-area-inset-right))
+    max(40px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  min-height: 0;
+  flex: 1;
+  scroll-padding: 24px;
+}
+.atelier-body > .studio-notice {
+  margin-bottom: 22px;
+}
+.atelier-refresh {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+.atelier-order-header h3 {
+  font: 400 clamp(1.5rem, 4vw, 2.4rem)/1.25 var(--font-display);
+  overflow-wrap: anywhere;
+  margin: 14px 0 12px;
+}
+.atelier-order-header > time {
+  display: block;
+  color: var(--studio-muted);
+  font-size: 0.85rem;
+  margin-top: 18px;
+}
+.atelier-current-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+}
+.atelier-current-states > span:last-child {
+  font-size: 0.8rem;
+}
+.atelier-copy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--studio-muted);
+}
+.atelier-header-subtotal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 24px;
+  font-size: 0.8rem;
+}
+.atelier-header-subtotal strong {
+  font: 400 1.8rem/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.atelier-copy button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.atelier-copy [role="status"] {
+  max-width: 36ch;
+}
+.atelier-section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+.atelier-section-heading > span {
+  font: 400 1.2rem/1 var(--font-display);
+  color: var(--studio-muted);
+}
+.atelier-section-heading h3 {
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0;
+}
+.atelier-progress,
+.atelier-items,
+.atelier-information > section,
+.atelier-payment {
+  border-top: 1px solid var(--studio-line);
+  padding-block: 28px;
+}
+.atelier-progress ol {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0;
+  margin: 0 0 28px;
+  list-style: none;
+}
+.atelier-progress li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  color: var(--studio-muted);
+  min-height: 52px;
+  font-size: 0.9rem;
+}
+.atelier-progress li > span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--studio-line);
+  background: var(--force-bg);
+  border-radius: 50%;
+  z-index: 1;
+  font-size: 0.75rem;
+}
+.atelier-progress li:not(:last-child)::after {
+  content: "";
+  width: 1px;
+  background: var(--studio-line);
+  position: absolute;
+  left: 13px;
+  top: 35px;
+  height: 40px;
+}
+.atelier-progress .atelier-step-reached > span {
+  background: var(--studio-taupe);
+  border-color: var(--studio-taupe);
+  color: white;
+}
+.atelier-progress li[aria-current] {
+  color: var(--studio-ink);
+}
+.atelier-progress li small {
+  font-size: 0.7rem;
+  border: 1px solid var(--studio-line);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+.atelier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.atelier-actions .studio-button {
+  font-size: 0.9rem;
+  padding: 13px 17px;
+}
+.atelier-actions p {
+  color: var(--studio-muted);
+  font-size: 0.85rem;
+}
+.atelier-cancel {
+  color: #7d453a !important;
+}
+.atelier-items ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 24px;
+}
+.atelier-items li {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.atelier-items li:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+.atelier-item-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+.atelier-item-heading > span {
+  font-size: 0.8rem;
+  color: var(--studio-muted);
+  padding-top: 4px;
+}
+.atelier-item-heading > div {
+  min-width: 0;
+}
+.atelier-item-heading h4 {
+  font: 400 1.6rem/1.2 var(--font-display);
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.atelier-product-id {
+  font-size: 0.7rem;
+  color: var(--studio-muted);
+  overflow-wrap: anywhere;
+}
+.atelier-item-heading > strong {
+  font-weight: 400;
+  font-size: 1.25rem;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.atelier-body dl {
+  margin: 22px 0 0;
+  display: grid;
+  gap: 18px;
+}
+.atelier-body dt {
+  font-size: 0.75rem;
+  color: var(--studio-muted);
+  margin-bottom: 4px;
+}
+.atelier-body dd {
+  margin: 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.atelier-items dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.atelier-information {
+  display: grid;
+}
+.atelier-information .atelier-copy {
+  margin-top: 10px;
+}
+.atelier-preserve-text {
+  white-space: pre-wrap;
+}
+.atelier-fine-print {
+  font-size: 0.85rem;
+  color: var(--studio-muted);
+  max-width: 58ch;
+  margin-top: 15px !important;
+}
+.atelier-summary {
+  background: var(--force-cream);
+  padding: 25px;
+  border: 1px solid var(--studio-line);
+  margin-top: 12px;
+}
+.atelier-summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+.atelier-summary strong {
+  font: 400 2rem/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.atelier-summary p {
+  font-size: 0.8rem;
+  color: var(--studio-muted);
+}
+.atelier-confirmation {
+  padding: 25px 0;
+}
+.atelier-confirmation h3 {
+  font: 400 clamp(2.6rem, 5vw, 4rem)/1.1 var(--font-display);
+  margin: 25px 0;
+}
+.atelier-confirmation > p {
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.atelier-confirm-transition {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 22px 0;
+  border-block: 1px solid var(--studio-line);
+  margin: 24px 0;
+  font-size: 1.1rem;
+}
+.atelier-confirmation .studio-notice {
+  margin-block: 25px;
+}
+.atelier-confirmation > [role="status"] {
+  font-size: 0.8rem;
+  color: var(--studio-muted);
+  margin-top: 25px;
+}
+.atelier-error {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.atelier-error .studio-button {
+  justify-self: start;
+}
+@media (min-width: 700px) {
+  .atelier-body {
+    padding: 30px 42px 50px;
+  }
+  .atelier-topbar {
+    padding-inline: 42px;
+  }
+  .atelier-information {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 35px;
+  }
+  .atelier-items dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .atelier-progress ol {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .atelier-progress li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+  .atelier-progress li:not(:last-child)::after {
+    width: 100%;
+    height: 1px;
+    left: 20px;
+    top: 14px;
+  }
+  .atelier-progress li small {
+    font-size: 0.65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-dialog * {
+    transition: none !important;
+  }
+}
