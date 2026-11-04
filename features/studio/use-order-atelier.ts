@@ -112,7 +112,7 @@ export function useOrderAtelier(id: string, pendingChanged: (id: string | null) 
       setNotice(
         next.kind === "status"
           ? "Estado comercial actualizado con la confirmación de Laravel."
-          : "Verificación DEMO actualizada. No representa un cobro real.",
+          : "Verificación de pago actualizada.",
       );
       invalidate();
     } catch (failure) {

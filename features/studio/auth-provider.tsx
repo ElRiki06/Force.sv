@@ -24,6 +24,7 @@ import type {
 } from "./contracts";
 import { studioSupabase } from "./supabase";
 import { studioConfig } from "./config";
+import { currentSession, trackRequest, useSession } from "@/lib/auth/session";
 
 type AuthState =
   | {
@@ -51,6 +52,7 @@ export function StudioAuthProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const sharedSession = useSession();
   const [state, setState] = useState<AuthState>(() => ({
     status: studioConfig() ? "restoring" : "unconfigured",
   }));
@@ -125,36 +127,11 @@ export function StudioAuthProvider({
   );
 
   useEffect(() => {
-    const client = studioSupabase();
-    if (!client) return;
-    // The synchronous subscription only schedules work. Never await an Auth call inside it.
-    const timers = new Set<ReturnType<typeof setTimeout>>();
-    const {
-      data: { subscription },
-    } = client.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_OUT") {
-        signedOut.current = true;
-        invalidate();
-        commit({
-          status:
-            stateRef.current.status === "expired" ? "expired" : "anonymous",
-        });
-        return;
-      }
-      if (event === "SIGNED_IN") signedOut.current = false;
-      const timer = setTimeout(() => {
-        timers.delete(timer);
-        void verify(session);
-      }, 0);
-      timers.add(timer);
-    });
-    return () => {
-      subscription.unsubscribe();
-      timers.forEach(clearTimeout);
-      invalidate();
-    };
-  }, [commit, invalidate, verify]);
-
+    if (sharedSession.status === "restoring") return;
+    signedOut.current = false;
+    void verify(sharedSession.session);
+    return invalidate;
+  }, [sharedSession.session, sharedSession.status, verify, invalidate]);
   const retry = useCallback(() => {
     const client = studioSupabase();
     if (!client) return;
@@ -235,16 +212,22 @@ export function StudioAuthProvider({
         commit({ status: "expired" });
         throw new StudioApiError(401, "expired");
       }
+      if (session.data.session.user.id !== stateRef.current.identity.user_id || currentSession().session?.user.id !== session.data.session.user.id)
+        throw new DOMException("Session changed", "AbortError");
       const controller = new AbortController();
+      const untrack = trackRequest(controller);
       pendingRequests.current.add(controller);
       const signal = options.signal
         ? AbortSignal.any([controller.signal, options.signal])
         : controller.signal;
       try {
-        return await apiRequest<T>(path, session.data.session.access_token, {
+        const response = await apiRequest<T>(path, session.data.session.access_token, {
           ...options,
           signal,
         });
+        if (version !== generation.current || currentSession().session?.user.id !== session.data.session.user.id)
+          throw new DOMException("Session changed", "AbortError");
+        return response;
       } catch (error) {
         if (
           version === generation.current &&
@@ -256,6 +239,7 @@ export function StudioAuthProvider({
         }
         throw error;
       } finally {
+        untrack();
         pendingRequests.current.delete(controller);
       }
     },
@@ -293,10 +277,8 @@ export function StudioAuthProvider({
     }),
     [request],
   );
-  const value = useMemo(
-    () => ({ state, signIn, signOut, retry, api }),
-    [state, signIn, signOut, retry, api],
-  );
+  const visibleState: AuthState = state.status === "authorized" && state.identity.user_id !== sharedSession.session?.user.id ? {status: "checking"} : state;
+  const value = { state: visibleState, signIn, signOut, retry, api };
   return <AuthContext value={value}>{children}</AuthContext>;
 }
 export function useStudioAuth() {
@@ -304,3 +286,5 @@ export function useStudioAuth() {
   if (!value) throw new Error("StudioAuthProvider is required");
   return value;
 }
+
+

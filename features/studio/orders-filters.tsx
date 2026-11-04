@@ -46,12 +46,12 @@ export function ReferenceSearch({
         autoComplete="off"
         spellCheck={false}
         maxLength={40}
-        placeholder="DEMO-…"
+        placeholder="FRC-…"
         value={draft}
         onChange={(event) => setDraft(event.target.value.toUpperCase())}
         error={
           invalid
-            ? "Utiliza DEMO- seguido de letras, números o guiones (máximo 40 caracteres)."
+            ? "Utiliza FRC- seguido de letras, números o guiones (máximo 40 caracteres)."
             : undefined
         }
       />
@@ -105,7 +105,7 @@ function FilterFields({
         </select>
       </div>
       <div className="studio-field">
-        <label htmlFor={`${prefix}-payment`}>Estado de pago DEMO</label>
+        <label htmlFor={`${prefix}-payment`}>Estado de pago</label>
         <select
           id={`${prefix}-payment`}
           value={query.payment_status ?? ""}

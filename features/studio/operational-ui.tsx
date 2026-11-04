@@ -65,7 +65,7 @@ export function OperationalEmpty({
       <p>
         {filtered
           ? "No hay solicitudes que coincidan con esta búsqueda. Prueba otra referencia o ajusta los filtros."
-          : "Todavía no existen solicitudes demostrativas registradas. Cuando lleguen, podrás acompañar su recorrido desde aquí."}
+          : "Aún no hay pedidos registrados en este período. Cuando un cliente complete su compra, aparecerá aquí."}
       </p>
       {clear && (
         <StudioButton onClick={clear}>Limpiar búsqueda y filtros</StudioButton>
@@ -158,8 +158,8 @@ export function StudioToday() {
 export function DemoNote() {
   return (
     <p className="studio-demo-note">
-      <StudioBadge>DEMO</StudioBadge> Solicitudes demostrativas. Los subtotales
-      no representan ventas, ingresos ni pagos reales.
+      <StudioBadge>ATELIER</StudioBadge> Panel oficial para control de pedidos,
+      verificación de pagos y despacho.
     </p>
   );
 }

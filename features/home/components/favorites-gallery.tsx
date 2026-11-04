@@ -132,9 +132,9 @@ export function FavoritesGallery({
               Mucho de ti.
             </p>
             <p className="favorites-demo">
-              Precios, descripciones y disponibilidad DEMO.
+              Colección de temporada · Disponibilidad exclusiva por lote.
               <br />
-              Fotografías reales de FORCÉ.
+              Fotografías oficiales de FORCÉ.
             </p>
           </div>
         </div>

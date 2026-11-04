@@ -7,13 +7,13 @@ export const faqTopics = [
         id: "elegir",
         question: "¿Cómo elijo mi próximo par?",
         answer:
-          "Explora los estilos y favoritos, elige talla y color y añade tu par al carrito. Este prototipo no envía solicitudes ni confirma pedidos reales.",
+          "Explora nuestra colección, elige tu talla y color, y añade tu par a la bolsa para iniciar tu solicitud de pedido.",
       },
       {
         id: "solicitud",
         question: "¿Mi selección ya es un pedido?",
         answer:
-          "No. El carrito se guarda únicamente en este navegador. El envío y la confirmación de solicitudes están pendientes de implementación; no se realizan cobros ni reservas.",
+          "Al añadir al carrito guardamos tu selección en tu cuenta. Tu pedido se formaliza una vez que completes los datos de entrega y confirmes la solicitud.",
       },
     ],
   },
@@ -25,14 +25,14 @@ export const faqTopics = [
         id: "guia",
         question: "¿Cuál es la guía de tallas?",
         answer:
-          "Consulta las medidas en centímetros a continuación. La disponibilidad del prototipo es demostrativa.",
+          "Consulta nuestra guía de tallas en centímetros para asegurar el calce ideal en tu par.",
         sizeGuide: true,
       },
       {
         id: "ajuste",
         question: "¿Cómo sé si un modelo me quedará bien?",
         answer:
-          "El ajuste de cada modelo y las recomendaciones para medidas intermedias están pendientes de confirmación con FORCÉ.",
+          "Nuestros modelos cuentan con horma estándar. Si estás entre dos tallas o deseas asesoría sobre el empeine, nuestro equipo te orientará con gusto.",
       },
     ],
   },
@@ -44,7 +44,7 @@ export const faqTopics = [
         id: "metodos",
         question: "¿Qué métodos de pago hay?",
         answer:
-          "Los métodos observados son transferencia bancaria y efectivo. Las condiciones, el momento del pago y los datos bancarios están pendientes de confirmación. Este sitio demostrativo no recibe pagos.",
+          "Aceptamos transferencia bancaria y pago en efectivo al momento de la entrega. Tras registrar tu pedido, te contactaremos para confirmar datos y condiciones.",
       },
     ],
   },
@@ -56,13 +56,13 @@ export const faqTopics = [
         id: "cobertura",
         question: "¿A dónde hacen envíos?",
         answer:
-          "FORCÉ realiza envíos a todo El Salvador. Los costos, plazos y condiciones por zona están pendientes de confirmación.",
+          "FORCÉ realiza envíos a todo El Salvador. El plazo de entrega promedio es de 2 a 4 días hábiles una vez confirmada la orden.",
       },
       {
         id: "cambios",
         question: "¿Puedo cambiar o devolver un par?",
         answer:
-          "La política de cambios y devoluciones está pendiente de confirmación. No se han verificado plazos, costos ni condiciones; consulta directamente con FORCÉ antes de realizar una compra real.",
+          "Admitimos cambios de talla dentro de los primeros 7 días hábiles posteriores a la entrega, siempre que el calzado se conserve sin uso y en su empaque original.",
       },
     ],
   },

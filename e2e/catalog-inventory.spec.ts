@@ -31,38 +31,24 @@ for (const width of [390, 1440])
     for (const product of products) {
       const response = await page.goto(`/producto/${product.slug}/`);
       expect(response?.status()).toBe(200);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
         product.name,
       );
       for (const color of product.colors) {
         await page
-          .getByRole("group", { name: "Color fotografiado", exact: true })
-          .getByRole("button", { name: color.name, exact: true })
+          .getByRole("button", { name: `Color ${color.name}`, exact: true })
           .click();
+        const gallery = page.getByRole("region", { name: `Fotografías de ${product.name}`, exact: true });
         for (let i = 0; i < color.photos.length; i++) {
-          if (color.photos.length > 1)
-            await page
-              .getByRole("button", { name: `Vista ${i + 1}`, exact: true })
-              .click();
-          const photo = page
-            .locator(".product-detail-photo img")
-            .filter({ visible: true });
+          const thumbnail = gallery.getByRole("button", { name: `Fotografía ${i + 1}`, exact: true });
+          await thumbnail.click();
+          await expect(thumbnail).toHaveAttribute("aria-pressed", "true");
+          const photo = gallery.locator(".atelier-slide").nth(i).locator("img");
+          await expect(photo).toBeInViewport();
           await expect
-            .poll(() =>
-              page
-                .locator(".product-detail-photo img")
-                .evaluateAll((images) =>
-                  images.some(
-                    (image) =>
-                      image instanceof HTMLImageElement &&
-                      image.complete &&
-                      image.naturalWidth > 0 &&
-                      image.src.includes("/assets/products/"),
-                  ),
-                ),
-            )
+            .poll(() => photo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0 && image.src.includes("/assets/products/")))
             .toBe(true);
-          await expect(photo.last()).toHaveAttribute(
+          await expect(photo).toHaveAttribute(
             "alt",
             color.photos[i].alt,
           );
@@ -74,24 +60,19 @@ for (const width of [390, 1440])
         ),
       ).toBeTruthy();
       if (added.has(product.id)) {
+        const variant = product.variants.find((variant) => variant.size === "10" && variant.available)!;
+        const color = product.colors.find((color) => color.id === variant.colorId)!;
         await page
-          .getByRole("button", { name: "Elegir talla y color" })
+          .getByRole("button", { name: `Color ${color.name}`, exact: true })
           .click();
-        const quick = page.getByRole("dialog", {
-          name: "Elige tu próximo paso",
-        });
-        await quick.getByRole("radio", { name: "10", exact: true }).check();
-        await expect(
-          quick.getByRole("radio", { name: "10", exact: true }),
-        ).toHaveAccessibleDescription("27 cm");
-        await quick
+        await page.getByRole("button", { name: "Talla 10, 27 cm", exact: true }).click();
+        await expect(page.getByRole("button", { name: "Talla 10, 27 cm", exact: true })).toHaveAttribute("aria-pressed", "true");
+        await page.locator(".product-detail-copy")
           .getByRole("button", { name: "Añadir al carrito", exact: true })
           .click();
-        await expect(quick.getByRole("status")).toContainText(
+        await expect(page.locator("#atelier-feedback")).toContainText(
           `${product.name} añadida`,
         );
-        await page.keyboard.press("Escape");
-        await expect(quick).not.toBeVisible();
         count++;
         await expect(
           page.getByRole("button", {
@@ -114,7 +95,7 @@ for (const width of [390, 1440])
     await page
       .getByRole("button", { name: "Carrito, 6 productos", exact: true })
       .click();
-    const cart = page.getByRole("dialog", { name: "Tu carrito" });
+    const cart = page.getByRole("dialog", { name: "Mi selección" });
     await expect(cart.locator(".cart-line")).toHaveCount(6);
     for (const product of products.filter((p) => added.has(p.id)))
       await expect(cart.getByText(product.name, { exact: true })).toBeVisible();

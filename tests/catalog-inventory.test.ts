@@ -1,13 +1,16 @@
 import { describe, it, expect } from "vitest";
-import { readdirSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { productRepository } from "@/services/catalog/product-repository";
 import sources from "@/data/product-photo-sources.json";
+import originalPhotoNames from "./fixtures/product-photo-originals.json";
 describe("Inventario fotográfico completo", () => {
   it("incluye una vez cada foto aportada y genera todos los archivos responsive", () => {
-    const originals = readdirSync(resolve("../public/assets/ProductIMG"))
-      .filter((file) => /\.jpg$/i.test(file))
-      .sort();
+    // Snapshot of the 27 owner-provided originals, independently inventoried
+    // from Force/public/assets/ProductIMG. Works in a frontend-only checkout.
+    const originals = [...originalPhotoNames].sort();
+    expect(originals).toHaveLength(27);
+    expect(new Set(originals).size).toBe(originals.length);
     const photos = productRepository
       .getProducts()
       .flatMap((p) => p.colors.flatMap((c) => c.photos));

@@ -22,8 +22,8 @@ export default function FaqPage() {
             Caminar con confianza.
           </p>
           <p>
-            Esta es una experiencia demostrativa. Aquí distinguimos lo
-            confirmado de lo que aún necesitamos confirmar.
+            Todo lo que necesitas saber sobre nuestras colecciones, el proceso
+            de pedido y los tiempos de entrega.
           </p>
         </div>
       </header>

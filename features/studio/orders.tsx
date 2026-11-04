@@ -114,7 +114,7 @@ export function StudioOrders() {
             próximo paso.
           </p>
         </div>
-        <StudioBadge>Pedidos · DEMO</StudioBadge>
+        <StudioBadge>Gestión de Pedidos</StudioBadge>
       </div>
       <div className="studio-module-heading">
         <div>
@@ -167,7 +167,7 @@ export function StudioOrders() {
             <span>
               {query.reference
                 ? `Búsqueda: ${query.reference}`
-                : "Consulta de solicitudes DEMO"}
+                : "Listado de pedidos"}
             </span>
           </div>
           <div aria-busy={resource.loading} className="studio-results-region">

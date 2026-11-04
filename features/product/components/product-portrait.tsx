@@ -101,7 +101,7 @@ export function ProductPortrait({
           <h3>{product.name}</h3>
           <p>
             {formatMoney(product.priceCents)}{" "}
-            <span className="demo-label">DEMO</span>
+            <span className="demo-label">USD</span>
           </p>
         </div>
         <div

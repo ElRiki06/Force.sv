@@ -71,7 +71,7 @@ export function SiteFooter() {
       </svg>
       <div className="footer-bottom">
         <span>FORCÉ · El Salvador</span>
-        <span>Prototipo demostrativo. No procesa pedidos ni pagos.</span>
+        <span>Atelier FORCÉ · Calzado artesanal exclusivo. Envíos a todo El Salvador.</span>
         <Link prefetch={false} href="/#contenido">Regresar al comienzo</Link>
       </div>
     </motion.footer>

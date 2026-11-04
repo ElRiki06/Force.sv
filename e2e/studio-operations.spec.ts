@@ -25,7 +25,7 @@ async function chooseFilters(
       .selectOption(values.status);
   if (values.payment !== undefined)
     await scope
-      .getByLabel("Estado de pago DEMO", { exact: true })
+      .getByLabel("Estado de pago", { exact: true })
       .selectOption(values.payment);
   if (values.sort !== undefined)
     await scope
@@ -316,7 +316,7 @@ test("Respuestas atrasadas, URL, búsquedas inválidas y regreso del navegador",
   ).toHaveText(Array(5).fill("Entregado"));
   expect(new URL(page.url()).searchParams.get("status")).toBe("delivered");
   await page.getByLabel("Buscar por referencia").fill("%INVALID");
-  await expect(page.getByText("Utiliza DEMO-", { exact: false })).toBeVisible();
+  await expect(page.getByText("Utiliza FRC-", { exact: false })).toBeVisible();
   expect(new URL(page.url()).searchParams.get("reference")).toBeNull();
   await page.getByLabel("Buscar por referencia").fill("");
   await page.goBack();

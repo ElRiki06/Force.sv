@@ -19,6 +19,7 @@
 
 # next.js
 /.next/
+/.next-audit11/
 /out/
 
 # production
@@ -45,3 +46,27 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local credentials, audit previews and data exports are never source.
+/.next*/
+/.runtime/
+/.cache/
+/.codex/
+/.freebuff/
+/.ssh/
+/.aws/
+/.npmrc
+/.netrc
+/.git-credentials
+/auth.json
+*.key
+*.crt
+*.p12
+*.pfx
+*.dump
+*.backup
+*.sqlite*
+*.sql.gz
+*.har
+*.trace
+*.log.*

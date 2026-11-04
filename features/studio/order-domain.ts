@@ -22,7 +22,7 @@ export const sortLabels = {
 export const orderStates = Object.keys(orderLabels) as OrderStatus[];
 export const paymentStates = Object.keys(paymentLabels) as PaymentStatus[];
 export const validReference = (value: string) =>
-  value === "" || (/^DEMO-[A-Z0-9-]*$/.test(value) && value.length <= 40);
+  value === "" || (/^(FRC|DEMO)-[A-Z0-9-]*$/.test(value) && value.length <= 40);
 
 export function parseOrdersQuery(params: URLSearchParams): {
   query: OrdersQuery;

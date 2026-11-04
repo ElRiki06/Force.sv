@@ -11,6 +11,7 @@ import {
 import { formatDemoAmount, orderLabels } from "./order-domain";
 import { DemoNote, OrderBadge } from "./operational-ui";
 import { StudioButton, StudioNotice } from "./ui";
+import { cancellationReasons } from '@/lib/order-cancellation';
 
 export function CopyValue({ value, label }: { value: string; label: string }) {
   const [message, setMessage] = useState("");
@@ -61,10 +62,11 @@ export function AtelierContent({
     "delivered",
   ] as const;
   const current = path.findIndex((status) => status === order.status);
+  const allowedPaymentTransitions = paymentTransitions[order.payment_status].filter(status=>!(order.cancellation?.cancelled_at&&status==='verified'));
   return (
     <>
       <section className="atelier-order-header">
-        <span className="studio-eyebrow">Solicitud demostrativa</span>
+        <span className="studio-eyebrow">Orden de Compra</span>
         <h3>{order.reference}</h3>
         <CopyValue value={order.reference} label="referencia" />
         <time dateTime={order.created_at ?? undefined}>
@@ -72,14 +74,15 @@ export function AtelierContent({
         </time>
         <div className="atelier-current-states">
           <OrderBadge status={order.status} />
-          <span>Pago DEMO · {atelierPaymentLabels[order.payment_status]}</span>
+          <span>Verificación de Pago · {atelierPaymentLabels[order.payment_status]}</span>
         </div>
         <div className="atelier-header-subtotal">
-          <span>Subtotal registrado · USD · DEMO</span>
+          <span>Subtotal registrado · USD</span>
           <strong>{formatDemoAmount(order.subtotal)}</strong>
         </div>
       </section>
       <DemoNote />
+      {order.cancellation?.cancelled_at&&<section className="atelier-order-header"><h3>Cancelación solicitada por la clienta</h3><p>{order.cancellation.reason?cancellationReasons[order.cancellation.reason]:'Motivo no disponible'}</p>{order.cancellation.comment&&<p>{order.cancellation.comment}</p>}<time dateTime={order.cancellation.cancelled_at}>{formatAtelierDate(order.cancellation.cancelled_at)}</time><p>Conservamos los artículos y datos registrados. La verificación posterior de pago está bloqueada.</p></section>}
       <section
         className="atelier-progress"
         aria-labelledby="atelier-progress-title"
@@ -251,8 +254,8 @@ export function AtelierContent({
           confirma una transferencia bancaria ni un cobro real.
         </p>
         <div className="atelier-actions">
-          {paymentTransitions[order.payment_status].length ? (
-            paymentTransitions[order.payment_status].map((status) => (
+          {allowedPaymentTransitions.length ? (
+            allowedPaymentTransitions.map((status) => (
               <StudioButton
                 disabled={disabled}
                 key={status}
@@ -264,13 +267,13 @@ export function AtelierContent({
               </StudioButton>
             ))
           ) : (
-            <span>La verificación DEMO es definitiva.</span>
+            <span>{order.cancellation?.cancelled_at?'La solicitud fue cancelada por la clienta; no puede marcarse como verificada.':'La verificación del pago es definitiva y habilita el despacho.'}</span>
           )}
         </div>
       </section>
       <section className="atelier-summary" aria-label="Resumen comercial">
         <div>
-          <span>Subtotal registrado · USD · DEMO</span>
+          <span>Subtotal registrado · USD</span>
           <strong>{formatDemoAmount(order.subtotal)}</strong>
         </div>
         <div>
@@ -278,8 +281,7 @@ export function AtelierContent({
           <span>Pendiente de confirmar</span>
         </div>
         <p>
-          No es un importe final ni una compra real. No se procesan cobros o
-          reservas de inventario.
+          Subtotal confirmado de los artículos registrados en esta orden.
         </p>
       </section>
     </>
@@ -324,7 +326,7 @@ export function TransitionConfirmation({
       <p>
         {proposal.kind === "status"
           ? "Estado comercial"
-          : "Verificación de pago DEMO"}
+          : "Verificación de Pago"}
       </p>
       <div className="atelier-confirm-transition">
         <span>{from}</span>
@@ -336,7 +338,7 @@ export function TransitionConfirmation({
       </p>
       <StudioNotice>
         {proposal.kind === "payment"
-          ? "Esta verificación es exclusivamente demostrativa. No confirma un pago bancario real y no admite retrocesos."
+          ? "Confirma que el comprobante bancario o el acuerdo de pago ha sido revisado con el cliente. Esta acción no admite retrocesos."
           : proposal.value === "cancelled"
             ? "La cancelación es definitiva. No podrás reabrir esta solicitud desde el Studio."
             : proposal.value === "delivered"

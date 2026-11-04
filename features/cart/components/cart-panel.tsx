@@ -62,8 +62,7 @@ export function CartPanel({
                     {line.product.categoryName} · {line.color.name} · Talla {line.variant.size}
                   </p>
                   <p>
-                    {formatMoney(line.product.priceCents)}{" "}
-                    <span className="cart-demo-price">DEMO</span>
+                    {formatMoney(line.product.priceCents)} USD
                   </p>
                   <p>Subtotal · {formatMoney(line.product.priceCents * line.quantity)}</p><div className="cart-line-actions">
                     <div className="cart-quantity-control">
@@ -116,7 +115,7 @@ export function CartPanel({
           </ul>
           <div className="cart-summary">
             <p>
-              <span>Subtotal DEMO</span>
+              <span>Subtotal de artículos</span>
               <strong>{formatMoney(cartSubtotal(items))}</strong>
             </p>
             <Link
@@ -153,7 +152,7 @@ export function CartPanel({
         </div>
       )}
       <p className="cart-demo-note">
-        Prototipo de FORCÉ. No se procesan pedidos reales.
+        Los costos de envío finales se coordinarán al confirmar la entrega de tu pedido.
       </p>
     </AnimatedPanel>
   );

@@ -1,4 +1,7 @@
-// División vigente: Decreto Legislativo 762. https://asamblea.gob.sv/node/12819
+// 14 departamentos / 44 municipios; contrastado el 2026-10-30 con el art. 1,
+// páginas 6–13 del Decreto Legislativo 762, publicado por el Ministerio de Hacienda:
+// https://contabilidad.mh.gob.sv/?wpdmdl=3560
+// Sin distritos. Los valores históricos guardados no se convierten automáticamente.
 export const demoLocations: Record<string, readonly string[]> = {
  "Ahuachapán": ["Ahuachapán Norte", "Ahuachapán Centro", "Ahuachapán Sur"],
  "Cabañas": ["Cabañas Este", "Cabañas Oeste"],

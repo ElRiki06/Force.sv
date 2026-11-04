@@ -15,6 +15,7 @@ for (const width of [390, 1440]) {
     await page.screenshot({
       path: `artifacts/catalog-${width}.png`,
       fullPage: true,
+      caret: "initial",
     });
     expect(
       await page.evaluate(
@@ -91,6 +92,8 @@ for (const width of [390, 1440]) {
       .getByRole("navigation", { name: "Categorías del catálogo" })
       .getByRole("link", { name: "Todos", exact: true })
       .click();
+    await expect(page).toHaveURL(/\/catalogo\/$/);
+    await expect(page.locator(".collection-grid article")).toHaveCount(10);
     await page.getByLabel("Ordenar", { exact: true }).selectOption("price-asc");
     await expect(
       page.locator(".collection-grid article").first(),

@@ -1,0 +1,13 @@
+import {it,expect} from "vitest";
+import {confirmAttempt} from "@/features/customer/confirm-attempt";
+import {ApiError} from "@/lib/http";
+import {readErrorMessage} from "@/features/customer/api";
+import {makeIntent} from "@/features/customer/checkout-domain";
+import {orderEnvelope} from "@/features/customer/contracts";
+import {confirmedOrder,customerId,addressId,cartItem} from "../e2e/customer-fixtures";
+const intent=makeIntent(customerId,addressId,[cartItem],"55555555-5555-4555-8555-555555555555");
+const response=orderEnvelope.parse({data:confirmedOrder,meta:{is_demo:true,replayed:true}});
+it("recovers a lost response with exactly one identical replay",async()=>{let calls=0;let checking=0;const result=await confirmAttempt(intent,async()=>{if(++calls===1)throw new ApiError(0,"network");return response;},()=>checking++);expect(result.data.id).toBe(confirmedOrder.id);expect(calls).toBe(2);expect(checking).toBe(1);});
+it("never loops after two uncertain results",async()=>{let calls=0;await expect(confirmAttempt(intent,async()=>{calls++;throw new ApiError(502,"invalid_response");},()=>{})).rejects.toBeDefined();expect(calls).toBe(2);});
+it("does not retry authorization, validation or throttling",async()=>{for(const status of [401,403,409,422,429]){let calls=0;await expect(confirmAttempt(intent,async()=>{calls++;throw new ApiError(status,"rejected");},()=>{})).rejects.toBeDefined();expect(calls).toBe(1);}});
+it("a failed read never asks the customer to resubmit a purchase",()=>{expect(readErrorMessage(new ApiError(502,"invalid_response"),"tus solicitudes")).toContain("esta consulta no envía pedidos");});

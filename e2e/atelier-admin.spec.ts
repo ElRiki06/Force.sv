@@ -128,7 +128,7 @@ for (const width of [390, 768, 1440])
       .getByRole("button", { name: "Marcar como verificado", exact: true })
       .click();
     await expect(
-      panel(page).getByText("No confirma un pago bancario real", {
+      panel(page).getByText("Confirma que el comprobante bancario o el acuerdo de pago ha sido revisado con el cliente. Esta acción no admite retrocesos.", {
         exact: false,
       }),
     ).toBeVisible();
@@ -136,7 +136,7 @@ for (const width of [390, 768, 1440])
       .getByRole("button", { name: "Confirmar cambio", exact: true })
       .click();
     await expect(
-      panel(page).getByText("La verificación DEMO es definitiva.", {
+      panel(page).getByText("La verificación del pago es definitiva y habilita el despacho.", {
         exact: true,
       }),
     ).toBeVisible();

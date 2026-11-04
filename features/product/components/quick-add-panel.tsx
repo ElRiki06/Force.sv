@@ -84,7 +84,7 @@ function VariantSelection({
           <h3>{product.name}</h3>
           <p>
             {formatMoney(product.priceCents)}{" "}
-            <span className="demo-label">DEMO</span>
+            <span className="demo-label">USD</span>
           </p>
         </div>
       </div>
@@ -159,8 +159,8 @@ function VariantSelection({
         </div>
       </fieldset>
       <p className="quick-demo-note">
-        Precio, descripción y disponibilidad DEMO. No se procesan pedidos
-        reales.
+        Disponibilidad por lote artesanal. Cada par se confecciona y revisa
+        individualmente.
       </p>
       <motion.button
         className="quick-add-submit"

@@ -22,8 +22,7 @@ export function CatalogFilterControls({
   return (
     <div className="catalog-filter-controls">
       <p className="filter-note">
-        Precios y atributos de estilo, altura y acabado demostrativos.
-        Composición de materiales pendiente de confirmar.
+        Filtra por estilo, altura de tacón y acabados de autor de nuestra colección.
       </p>
       <details open>
         <summary>
@@ -95,7 +94,7 @@ export function CatalogFilterControls({
           </summary>
           <fieldset>
             <legend className="sr-only">
-              {groupLabels[group]} (demostrativo)
+              {groupLabels[group]}
             </legend>
             {facets[group].map((value) => (
               <label className="filter-option" key={value}>

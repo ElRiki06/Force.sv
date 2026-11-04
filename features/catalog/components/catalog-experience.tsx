@@ -209,7 +209,7 @@ export function CatalogExperience({
             <h2 id="collection-results-title">
               {category?.name ?? "Encuentra tu próximo par"}
             </h2>
-            <p>Precios, descripciones y disponibilidad demo.</p>
+            <p>Catálogo oficial FORCÉ · Ediciones seleccionadas.</p>
           </div>
           {chips.length ? (
             <div className="filter-chips" aria-label="Filtros activos">

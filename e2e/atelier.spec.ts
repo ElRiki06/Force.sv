@@ -28,7 +28,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator("#atelier-feedback")).toContainText("añadida a tu carrito");
     await expect(page.getByRole("button", { name: "Carrito, 1 producto", exact: true })).toBeVisible();
     await page.getByRole("button", { name: /Envíos y formas de pago/ }).click();
-    await expect(page.getByText(/Costos, plazos, condiciones de pago/)).toBeVisible();
+    await expect(page.getByText("Envíos a todo El Salvador. Coordinamos el pago mediante transferencia bancaria anticipada o contra entrega en efectivo al momento de recibir tu paquete.")).toBeVisible();
     await page.locator(".atelier-related").scrollIntoViewIfNeeded();
     if (width === 390) {
       await expect(page.locator(".atelier-floating")).toBeVisible();

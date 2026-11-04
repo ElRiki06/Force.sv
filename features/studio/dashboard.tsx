@@ -58,7 +58,7 @@ export function StudioDashboard() {
             atención.
           </p>
         </div>
-        <StudioBadge>Vista general · DEMO</StudioBadge>
+        <StudioBadge>Panel de Control · Boutique</StudioBadge>
       </div>
       <div className="studio-module-heading">
         <div>
@@ -89,7 +89,7 @@ export function StudioDashboard() {
                 featured
                 label="Solicitudes registradas"
                 value={stats.data.requests}
-                note="Total de solicitudes DEMO"
+                note="Total de pedidos registrados"
               />
               <div className="studio-metric-group">
                 <Metric
@@ -158,7 +158,7 @@ export function StudioDashboard() {
                 </section>
                 <aside
                   className="studio-demonstrative-summary"
-                  aria-label="Resumen demostrativo"
+                  aria-label="Resumen comercial"
                 >
                   <span className="studio-eyebrow">
                     Una lectura responsable
@@ -169,14 +169,13 @@ export function StudioDashboard() {
                     <em>cada cifra.</em>
                   </h2>
                   <span className="studio-subtotal-label">
-                    Subtotal de solicitudes DEMO
+                    Volumen total registrado
                   </span>
                   <strong>
                     {formatDemoAmount(stats.data.requested_subtotal)}
                   </strong>
                   <p>
-                    Importe solicitado de referencia. No representa ingresos ni
-                    pagos recibidos.
+                    Subtotal acumulado de solicitudes registradas en la boutique.
                   </p>
                   <dl>
                     {paymentStates.map((status) => (

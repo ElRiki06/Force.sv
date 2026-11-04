@@ -1,0 +1,26 @@
+# Local Linux verification only; production remains Cloudflare Pages static.
+FROM node:26.13.0-bookworm-slim AS verify
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm install --global npm@12.2.1 --ignore-scripts --no-audit --no-fund
+COPY package.json package-lock.json ./
+RUN node --version && npm --version && npm ci --no-audit --no-fund
+COPY app/ app/
+COPY components/ components/
+COPY data/ data/
+COPY e2e/ e2e/
+COPY features/ features/
+COPY hooks/ hooks/
+COPY lib/ lib/
+COPY public/ public/
+COPY services/ services/
+COPY stores/ stores/
+COPY tests/ tests/
+COPY types/ types/
+COPY scripts/verify-production-export.mjs scripts/verify-production-export.test.mjs scripts/
+COPY eslint.config.mjs next.config.ts tsconfig.json vitest.config.mts playwright.config.ts ./
+# Fixtures only. No real credentials or env files enter this image.
+ENV NEXT_PUBLIC_SUPABASE_URL=https://nnhfynhgyikaimconqwr.supabase.co \
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_fixture_only \
+    NEXT_PUBLIC_FORCE_API_URL=http://127.0.0.1:18080/api/v1
+RUN npm run lint && npm run typecheck && npm run test:unit && npm run test:release && npm run build

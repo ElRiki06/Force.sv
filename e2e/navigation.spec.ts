@@ -37,7 +37,7 @@ for (const width of [390, 1440]) {
     for (const [trigger, title] of [
       ["Abrir menú", "Explora FORCÉ"],
       ["Buscar", "Encuentra tu próximo paso"],
-      ["Carrito, 0 productos", "Tu carrito"],
+      ["Carrito, 0 productos", "Mi selección"],
     ]) {
       const button = page.getByRole("button", { name: trigger, exact: true });
       await button.click();
@@ -70,7 +70,7 @@ for (const width of [390, 1440]) {
           .then((r) => r.violations),
       ).toEqual([]);
       if (trigger === "Buscar") {
-        await dialog.getByRole("searchbox").fill("Alice");
+        await dialog.getByRole("searchbox").fill("modelo-inexistente-10c2");
         await dialog
           .getByRole("button", { name: "Buscar en la colección" })
           .click();

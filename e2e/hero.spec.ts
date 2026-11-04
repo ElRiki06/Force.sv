@@ -156,7 +156,7 @@ test("Profundidad al scroll, regreso y tamaños intermedios", async ({
     .locator(".home-hero")
     .getByRole("link", { name: "Explorar colección", exact: true })
     .click();
-  await page.getByRole("link", { name: "Volver al inicio" }).click();
+  await page.getByRole("link", { name: "FORCÉ — Inicio", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Alma en movimiento" }),
   ).toBeVisible();

@@ -61,19 +61,19 @@ export function OrdersView({
         <table>
           <caption className="studio-visually-hidden">
             {recent
-              ? "Solicitudes demostrativas recientes"
-              : "Resultados de solicitudes demostrativas"}
+              ? "Pedidos recientes"
+              : "Resultados de pedidos"}
           </caption>
           <thead>
             <tr>
               <th scope="col">Referencia</th>
-              <th scope="col">Cliente de prueba</th>
+              <th scope="col">Cliente</th>
               <th scope="col">Fecha</th>
               <th scope="col" className="studio-amount">
-                Subtotal DEMO
+                Subtotal
               </th>
               <th scope="col">Estado</th>
-              <th scope="col">Pago DEMO</th>
+              <th scope="col">Estado de Pago</th>
               {!recent && <th scope="col">Detalle</th>}
             </tr>
           </thead>
@@ -161,11 +161,11 @@ export function OrdersView({
               </time>
               <div className="studio-order-card-bottom">
                 <div>
-                  <span>Subtotal DEMO</span>
+                  <span>Subtotal</span>
                   <strong>{formatDemoAmount(order.subtotal)}</strong>
                 </div>
                 <div>
-                  <span>Pago DEMO</span>
+                  <span>Estado de Pago</span>
                   <PaymentBadge status={order.payment_status} />
                 </div>
               </div>

@@ -96,14 +96,14 @@ for (const width of [390, 1440]) {
     await expect(panel).not.toBeVisible();
     await expect(add).toBeFocused();
     await page.getByRole("button", { name: "Carrito, 2 productos" }).click();
-    const cart = page.getByRole("dialog", { name: "Tu carrito" });
+    const cart = page.getByRole("dialog", { name: "Mi selección" });
     await expect(
       cart.getByRole("link", { name: "Martina", exact: true }),
     ).toBeVisible();
     await expect(
-      cart.getByText("Negro · Talla 7", { exact: true }),
+      cart.getByText("Sandalias planas · Negro · Talla 7", { exact: true }),
     ).toBeVisible();
-    await expect(cart.getByText("$64.00", { exact: false })).toBeVisible();
+    await expect(cart.getByText("$64.00", { exact: true })).toBeVisible();
     await cart
       .getByRole("button", { name: "Aumentar cantidad de Martina talla 7" })
       .click();
@@ -127,7 +127,7 @@ for (const width of [390, 1440]) {
       cart.getByText("Tu carrito está vacío.", { exact: false }),
     ).toBeVisible();
     await expect(
-      cart.getByRole("heading", { name: "Tu carrito" }),
+      cart.getByRole("heading", { name: "Mi selección" }),
     ).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(cart).not.toBeVisible();

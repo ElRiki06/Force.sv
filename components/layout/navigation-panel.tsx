@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AnimatedPanel } from "@/components/ui/animated-panel";
 import { navigationLinks } from "@/lib/navigation";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useSession } from "@/lib/auth/session";
+import { safeReturn } from "@/features/customer/contracts";
 
 export function NavigationPanel({
   open,
@@ -11,6 +13,8 @@ export function NavigationPanel({
   onClose: () => void;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const auth = useSession();
   return (
     <AnimatedPanel
       id="force-menu"
@@ -37,6 +41,15 @@ export function NavigationPanel({
           </Link>
         ))}
       </nav>
+      <Link className="customer-menu-link" href={auth.session ? "/cuenta/" : `/cuenta/ingresar/?next=${encodeURIComponent(safeReturn(pathname))}`} onClick={onClose}
+        onNavigate={event => {
+          if (auth.session) return;
+          event.preventDefault();
+          const origin = safeReturn(`${window.location.pathname}${window.location.search}${window.location.hash}`);
+          router.push(`/cuenta/ingresar/?next=${encodeURIComponent(origin)}`);
+        }}>
+        {auth.status === "restoring" ? "Mi cuenta" : auth.session ? "Mi cuenta FORCÉ" : "Ingresar / Crear mi cuenta"}
+      </Link>
       <p className="panel-signature">A tu ritmo. A tu manera.</p>
     </AnimatedPanel>
   );

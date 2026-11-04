@@ -21,10 +21,11 @@ export interface OrderItem {
   line_total: string;
 }
 export interface AdminOrder {
+  cancellation?: import('@/lib/order-cancellation').Cancellation;
   id: string;
   reference: string;
   is_demo: true;
-  notice: string;
+  notice?: string;
   contact: { name: string; email: string };
   delivery: {
     department: string;
@@ -43,7 +44,7 @@ export interface AdminOrder {
 }
 export interface DashboardData {
   is_demo: true;
-  notice: string;
+  notice?: string;
   requests: number;
   by_status: Partial<Record<OrderStatus, number>> | [];
   by_payment_status: Partial<Record<PaymentStatus, number>> | [];

@@ -18,7 +18,7 @@ const steps = [
   },
   {
     title: "Prepara tu pedido",
-    text: "Revisa tus elecciones en el carrito. La solicitud es demostrativa: todavía no se envía ni se completa una compra real.",
+    text: "Revisa tus elecciones en la bolsa. Confirmaremos la disponibilidad y los detalles de entrega antes de enviar tu orden.",
     href: "/preguntas-frecuentes#pedidos",
     action: "Conocer el proceso",
   },
@@ -94,7 +94,7 @@ export function NextSteps() {
         <Link prefetch={false} href="/preguntas-frecuentes">
           ¿Te acompañamos? Preguntas frecuentes
         </Link>
-        <p>Experiencia demostrativa · Sin pagos ni pedidos reales.</p>
+        <p>Atención personalizada · Coordinación directa de entrega y pago.</p>
       </div>
     </section>
   );
