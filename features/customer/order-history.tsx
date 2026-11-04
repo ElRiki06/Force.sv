@@ -6,6 +6,7 @@ import { useCustomerApi, readErrorMessage } from './api';
 import { ordersEnvelope, statusLabels, type CustomerOrder } from './contracts';
 import { statusGuidance, orderDate, orderMoney } from './history-domain';
 import { CustomerOrderSheet } from './order-sheet';
+import { useSession } from '@/lib/auth/session';
 import './history.css';
 
 function HistoryCard({order,recent,page,onOpen}:{order:CustomerOrder;recent:boolean;page:number;onOpen:(id:string)=>void}){
@@ -16,16 +17,17 @@ function HistoryCard({order,recent,page,onOpen}:{order:CustomerOrder;recent:bool
   </article>;
 }
 export function OrderHistory(){
+  const owner=useSession().session?.user.id;
   const params=useSearchParams();const router=useRouter();const rawPage=Number(params.get('page')??1);const page=Number.isSafeInteger(rawPage)&&rawPage>0?rawPage:1;const id=params.get('id');
   const historyRef=useRef<HTMLElement>(null);const openedHere=useRef<string|null>(null);
   const api=useCustomerApi();const [version,setVersion]=useState(0);const generation=useRef(0);
-  const [result,setResult]=useState<{page:number;data?:typeof ordersEnvelope._output;error?:string;version:number}|null>(null);
+  const [result,setResult]=useState<{owner:string|undefined;page:number;data?:typeof ordersEnvelope._output;error?:string;version:number}|null>(null);
   useEffect(()=>{
     const controller=new AbortController();const ticket=++generation.current;
-    api(`/orders?page=${page}&per_page=10`,ordersEnvelope,{signal:controller.signal}).then(data=>{if(ticket===generation.current&&!controller.signal.aborted)setResult({page,data,version});}).catch(error=>{if(ticket===generation.current&&!controller.signal.aborted)setResult({page,error:readErrorMessage(error,'tus solicitudes'),version});});
+    api(`/orders?page=${page}&per_page=10`,ordersEnvelope,{signal:controller.signal}).then(data=>{if(ticket===generation.current&&!controller.signal.aborted)setResult({owner,page,data,version});}).catch(error=>{if(ticket===generation.current&&!controller.signal.aborted)setResult({owner,page,error:readErrorMessage(error,'tus solicitudes'),version});});
     return()=>controller.abort();
-  },[api,page,version]);
-  const visible=result?.page===page?result:null;const list=visible?.data;
+  },[api,owner,page,version]);
+  const visible=result?.owner===owner&&result?.page===page?result:null;const list=visible?.data;
   const rows=list?.data??[];const recent=page===1?rows[0]:null;const previous=recent?rows.slice(1):rows;
   const close=()=>{if(openedHere.current===id){openedHere.current=null;router.back();return;}const query=new URLSearchParams(params.toString());query.delete('id');router.replace(`/cuenta/pedidos/${query.size?`?${query}`:''}`,{scroll:false});};
   return <section ref={historyRef} tabIndex={-1} className="order-history" aria-label="Historial de solicitudes">
@@ -38,6 +40,6 @@ export function OrderHistory(){
       {!rows.length&&(list.meta.total===0?<section className="history-empty"><h2>Tu historia con FORCÉ acaba de comenzar.</h2><p>Cuando registres tu primera solicitud, podrás acompañar su recorrido desde aquí.</p><Link className="customer-button" href="/catalogo/">Explorar la colección</Link></section>:<section className="history-notice"><p>Esta página no tiene solicitudes para mostrar.</p><Link href="/cuenta/pedidos/">Volver al inicio del historial</Link></section>)}
       {list.meta.last_page>1&&<nav className="history-pagination" aria-label="Páginas de pedidos">{page>1?<Link className="customer-button" href={`/cuenta/pedidos/?page=${page-1}`}>Anterior</Link>:<span/>}<span aria-current="page">Página {page} de {list.meta.last_page}</span>{page<list.meta.last_page?<Link className="customer-button" href={`/cuenta/pedidos/?page=${page+1}`}>Siguiente</Link>:<span/>}</nav>}
     </>}
-    {id!==null&&<CustomerOrderSheet key={id} id={id} close={close} returnFocus={()=>historyRef.current} changed={()=>setVersion(v=>v+1)}/>}
+    {id!==null&&<CustomerOrderSheet key={`${owner}:${id}`} id={id} close={close} returnFocus={()=>historyRef.current} changed={()=>setVersion(v=>v+1)}/>}
   </section>;
 }

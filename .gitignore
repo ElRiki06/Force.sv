@@ -70,3 +70,24 @@ next-env.d.ts
 *.har
 *.trace
 *.log.*
+
+# Local QA and agent context stay on disk, outside the application repository.
+/tests/
+/e2e/
+**/__tests__/
+**/__mocks__/
+**/*.test.*
+**/*.spec.*
+/playwright.config.*
+/vitest.config.*
+/Dockerfile.verify
+**/AGENTS*.md
+**/CLAUDE*.md
+**/MEMORY.md
+**/SKILL.md
+**/*CONTEXT*.md
+**/*REPORT*.md
+**/*PLAN*.md
+**/PENDIENTES*.md
+/docs/superpowers/
+/.agents/

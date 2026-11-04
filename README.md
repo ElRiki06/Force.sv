@@ -1,5 +1,7 @@
 # FORCÉ — Alma en movimiento
 
+> **Limitación pendiente:** la sincronización al cambiar de cuenta entre pestañas requiere completar su verificación E2E antes de aprobar producción. Los controles de identidad continúan bloqueando consultas si las sesiones no coinciden. Tests, configuración de QA y notas de agentes se conservan localmente y se excluyen de Git por decisión del propietario; no forman parte de un clon nuevo.
+
 > **Entorno 11.0:** Node 26.13.0 LTS y npm 12.2.1, definidos en archivos de versión y package.json. Ver [verificación Linux/Pages](../docs/TOOLCHAIN_11_0.md) y [cierre local](../docs/PREPRODUCTION_CLOSURE_11_0.md). Windows permanece intacto.
 
 Frontend de FORCÉ: Hero editorial, «La joya flotante», «Explora tu estilo» y Etapa 4 «Nuestros favoritos». Referencias obligatorias en el directorio padre: `design.md`, `architecture.md` y `AGENTS.md`.
